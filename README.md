@@ -41,12 +41,11 @@ B.Tech CSE at **NIT Raipur** (CGPA 9.26). I build software that keeps working wh
 
 <!-- archive:start -->
 <details>
-<summary>Earlier work (2)</summary>
+<summary>Earlier work (1)</summary>
 
 | Project | What it did |
 |:--|:--|
 | [**sign-setu**](https://github.com/Yash-Awasthi/sign-setu) | Offline Android aid for police talking to a deaf or non-verbal person: a 3D character signs, typed text is played in Indian Sign Language order, sessions sit in an encrypted SQLCipher database. |
-| [**ToolkitArchive**](https://github.com/Yash-Awasthi/ToolkitArchive) | Verified archive of AI models, coding agents, free tiers and benchmarks, with head-to-head charts over 99 models. |
 
 </details>
 <!-- archive:end -->

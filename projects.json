@@ -268,21 +268,6 @@
           "line": 3
         }
       ]
-    },
-    {
-      "name": "ToolkitArchive",
-      "repo": "https://github.com/Yash-Awasthi/ToolkitArchive",
-      "claim": "Verified archive of AI models, coding agents, free tiers and benchmarks, with head-to-head charts over 99 models.",
-      "claim_source": [
-        {
-          "file": "README.md",
-          "any": [
-            "Every AI model, coding agent, free tier, skill and benchmark worth knowing",
-            "99_models"
-          ],
-          "line": 5
-        }
-      ]
     }
   ]
 }
