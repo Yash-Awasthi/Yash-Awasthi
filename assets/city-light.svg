@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ct cd" viewBox="0 0 942 369" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
-<!-- citykit 1.0.0 · data 2025-11-30..2026-12-04 · commit 4fc8ef2 -->
+<!-- citykit 1.0.0 · data 2025-11-30..2026-12-05 · commit d0be8c3 -->
 <title id="ct">2025-2026: 3,450 contributions</title>
-<desc id="cd">An isometric city of GitHub contributions: one tower per day, its height the contributions of that day, and one river per run of quiet weeks, 2025-11-30 to 2026-12-04, 53 weeks. 3,450 contributions on 78 active days, 2025-11-30 to 2026-12-04 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,376)</desc>
+<desc id="cd">An isometric city of GitHub contributions: one tower per day, its height the contributions of that day, and one river per run of quiet weeks, 2025-11-30 to 2026-12-05, 53 weeks. 3,450 contributions on 78 active days, 2025-11-30 to 2026-12-05 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,376)</desc>
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9f7"/><stop offset="1" stop-color="#e2ebe6"/></linearGradient>
 <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4ebe7"/><stop offset="1" stop-color="#d0dbd5"/></linearGradient>
@@ -191,5 +191,6 @@
 <g class="f" style="animation-delay:2.74s"><line class="k" x1="765.5" y1="290.3" x2="765.5" y2="284.3"/><circle cx="765.5" cy="281.3" r="5" fill="#357a38"/><circle cx="764.7" cy="280.3" r="3.8" fill="#4caf50"/><circle cx="763.7" cy="279.3" r="1.5" fill="#79c37c"/></g>
 <g class="b" style="animation-delay:2.41s"><title>14 on 2026-11-21</title><polygon fill="#347546" points="791,293 797,287.6 797,239.3 791,244.7"/><rect x="778" y="244.7" width="13" height="48.3" fill="#5fd47f"/><polygon fill="#9ce4b0" points="778,244.7 791,244.7 797,239.3 784,239.3"/><path d="M781,256h2v2.4h-2zM786,262h2v2.4h-2zM781,268h2v2.4h-2zM786,274h2v2.4h-2zM781,286h2v2.4h-2zM786,286h2v2.4h-2z" fill="#fffbe6" opacity="0.6"/></g>
 <g class="b" style="animation-delay:2.47s"><title>31 on 2026-11-28</title><polygon fill="#347546" points="813,293 819,287.6 819,218.6 813,224"/><rect x="800" y="224" width="13" height="69" fill="#5fd47f"/><polygon fill="#9ce4b0" points="800,224 813,224 819,218.6 806,218.6"/><path d="M803,229h2v2.4h-2zM808,235h2v2.4h-2zM803,241h2v2.4h-2zM808,247h2v2.4h-2zM803,259h2v2.4h-2zM808,259h2v2.4h-2zM803,271h2v2.4h-2zM808,277h2v2.4h-2zM803,283h2v2.4h-2z" fill="#fffbe6" opacity="0.6"/></g>
+<g class="f" style="animation-delay:2.94s"><polygon fill="#357a38" points="835,293 841,287.6 841,282.6 835,288"/><rect x="822" y="288" width="13" height="5" rx="1.5" fill="#4caf50"/><polygon fill="#79c37c" points="822,288 835,288 841,282.6 828,282.6"/></g>
 <text x="28" y="351" font-size="11" fill="#6b7a73">Each tower is one day, its height the contributions that day; each river a run of quiet weeks.</text>
 </svg>
