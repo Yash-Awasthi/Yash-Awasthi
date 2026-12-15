@@ -15,7 +15,7 @@ Software engineer · backends, AI systems, mobile apps
 B.Tech CSE at **NIT Raipur** (CGPA 9.26). I build software that keeps working when things fail: backends that settle payments exactly once, streams that resume where the network dropped them, and models scored against what actually happened.
 
 <!-- now:start -->
-**Now:** [**sign-setu**](https://github.com/Yash-Awasthi/sign-setu) — Offline Android communication aid for police and non-verbal subjects. Last push 2026-12-14.
+**Now:** [**phishguard**](https://github.com/Yash-Awasthi/phishguard) — Explainable phishing link checker with a FastAPI API, Chromium extension and admin console. Last push 2026-12-15.
 <!-- now:end -->
 
 ## Experience
@@ -70,5 +70,5 @@ Oracle Agentic AI Foundations Associate · Redis Associate Software Operator · 
 </picture>
 
 <!-- city:start -->
-3,450 contributions on 78 active days, 2025-12-14 to 2026-12-14 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,376)
+3,266 contributions on 79 active days, 2025-12-14 to 2026-12-15 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,211)
 <!-- city:end -->

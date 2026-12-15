@@ -1,9 +1,9 @@
 {
   "user": "Yash-Awasthi",
-  "repo": "sign-setu",
-  "url": "https://github.com/Yash-Awasthi/sign-setu",
-  "description": "Offline Android communication aid for police and non-verbal subjects",
-  "language": "Kotlin",
-  "pushed_at": "2026-12-14",
-  "fetched_at": "2026-12-14"
+  "repo": "phishguard",
+  "url": "https://github.com/Yash-Awasthi/phishguard",
+  "description": "Explainable phishing link checker with a FastAPI API, Chromium extension and admin console.",
+  "language": "Python",
+  "pushed_at": "2026-12-15",
+  "fetched_at": "2026-12-15"
 }
