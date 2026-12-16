@@ -1,9 +1,9 @@
 {
   "user": "Yash-Awasthi",
-  "repo": "phishguard",
-  "url": "https://github.com/Yash-Awasthi/phishguard",
-  "description": "Explainable phishing link checker with a FastAPI API, Chromium extension and admin console.",
+  "repo": "memoryguard",
+  "url": "https://github.com/Yash-Awasthi/memoryguard",
+  "description": "Self-hosted memory firewall for AI agents",
   "language": "Python",
-  "pushed_at": "2026-12-15",
-  "fetched_at": "2026-12-15"
+  "pushed_at": "2026-12-16",
+  "fetched_at": "2026-12-16"
 }

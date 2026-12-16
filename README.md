@@ -15,7 +15,7 @@ Software engineer · backends, AI systems, mobile apps
 B.Tech CSE at **NIT Raipur** (CGPA 9.26). I build software that keeps working when things fail: backends that settle payments exactly once, streams that resume where the network dropped them, and models scored against what actually happened.
 
 <!-- now:start -->
-**Now:** [**phishguard**](https://github.com/Yash-Awasthi/phishguard) — Explainable phishing link checker with a FastAPI API, Chromium extension and admin console. Last push 2026-12-15.
+**Now:** [**memoryguard**](https://github.com/Yash-Awasthi/memoryguard) — Self-hosted memory firewall for AI agents. Last push 2026-12-16.
 <!-- now:end -->
 
 ## Experience
@@ -70,5 +70,5 @@ Oracle Agentic AI Foundations Associate · Redis Associate Software Operator · 
 </picture>
 
 <!-- city:start -->
-3,266 contributions on 79 active days, 2025-12-14 to 2026-12-15 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,211)
+3,271 contributions on 80 active days, 2025-12-14 to 2026-12-16 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,211)
 <!-- city:end -->
