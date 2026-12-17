@@ -1,9 +1,9 @@
 {
   "user": "Yash-Awasthi",
-  "repo": "memoryguard",
-  "url": "https://github.com/Yash-Awasthi/memoryguard",
-  "description": "Self-hosted memory firewall for AI agents",
-  "language": "Python",
+  "repo": "PocketDesk",
+  "url": "https://github.com/Yash-Awasthi/PocketDesk",
+  "description": "Your PC in your pocket: files, full desktop control and AI coding agents with phone approvals, from anywhere. Windows daemon + Android app, no cloud account.",
+  "language": "JavaScript",
   "pushed_at": "2026-12-16",
-  "fetched_at": "2026-12-16"
+  "fetched_at": "2026-12-17"
 }

@@ -15,7 +15,7 @@ Software engineer · backends, AI systems, mobile apps
 B.Tech CSE at **NIT Raipur** (CGPA 9.26). I build software that keeps working when things fail: backends that settle payments exactly once, streams that resume where the network dropped them, and models scored against what actually happened.
 
 <!-- now:start -->
-**Now:** [**memoryguard**](https://github.com/Yash-Awasthi/memoryguard) — Self-hosted memory firewall for AI agents. Last push 2026-12-16.
+**Now:** [**PocketDesk**](https://github.com/Yash-Awasthi/PocketDesk) — Your PC in your pocket: files, full desktop control and AI coding agents with phone approvals, from anywhere. Last push 2026-12-16.
 <!-- now:end -->
 
 ## Experience
@@ -70,5 +70,5 @@ Oracle Agentic AI Foundations Associate · Redis Associate Software Operator · 
 </picture>
 
 <!-- city:start -->
-3,271 contributions on 80 active days, 2025-12-14 to 2026-12-16 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,211)
+3,553 contributions on 81 active days, 2025-12-14 to 2026-12-17 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,260)
 <!-- city:end -->
