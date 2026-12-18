@@ -1,16 +1,16 @@
 {
-  "total": 3553,
+  "total": 2588,
   "first": "2025-12-14",
-  "last": "2026-12-17",
+  "last": "2026-12-18",
   "weeks": 53,
   "peak_day": [
     "2026-11-26",
-    371
+    226
   ],
   "streak": 14,
   "streak_end": "2026-10-19",
   "best_month": "2026-10",
-  "best_month_count": 1260,
-  "active_days": 81,
-  "caption": "3,553 contributions on 81 active days, 2025-12-14 to 2026-12-17 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,260)"
+  "best_month_count": 1038,
+  "active_days": 82,
+  "caption": "2,588 contributions on 82 active days, 2025-12-14 to 2026-12-18 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,038)"
 }
