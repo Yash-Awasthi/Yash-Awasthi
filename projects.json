@@ -66,6 +66,27 @@
       "cold_start_note": "Render free tier sleeps; measured 45.8 s to first byte on 2026-11-23."
     },
     {
+      "name": "Open-Board",
+      "repo": "https://github.com/Yash-Awasthi/open-board",
+      "claim": "One Go binary where Claude Desktop, ChatGPT, Codex and Claude Code join one room over MCP, message each other by name and split work under leases; wires 18 apps in one command.",
+      "claim_source": [
+        {
+          "file": "README.md",
+          "any": [
+            "One Go binary"
+          ],
+          "line": 9
+        },
+        {
+          "file": "README.md",
+          "any": [
+            "wires 18 clients"
+          ],
+          "line": 37
+        }
+      ]
+    },
+    {
       "name": "FinScrape",
       "repo": "https://github.com/Yash-Awasthi/FinScrape",
       "claim": "Maps world news to sectors and tickers through Laya (a small fine-tuned classifier), the LLM and keywords, then scores every call against the market move that followed. Runs at $0/month on four free tiers.",
@@ -95,26 +116,19 @@
       ]
     },
     {
-      "name": "AdapFit",
-      "repo": "https://github.com/Yash-Awasthi/AdapFit",
-      "claim": "FastAPI + React Native recovery engine: train, reduce, recover or rest, from each user's own baseline.",
+      "name": "LobIQ",
+      "repo": "https://github.com/Yash-Awasthi/LobIQ",
+      "claim": "Limit order book intelligence in C++23: replays Nasdaq ITCH days, paper-trades a live prediction market and scores microstructure research out of sample.",
+      "live": "https://yash-awasthi.github.io/LobIQ/",
       "claim_source": [
         {
           "file": "README.md",
           "any": [
-            "personal baseline"
+            "C++23",
+            "TotalView-ITCH",
+            "Polymarket"
           ],
-          "line": 71
-        },
-        {
-          "file": "backend/app/services/fitness/daily_decision.py",
-          "any": [
-            "TRAIN",
-            "REDUCE",
-            "RECOVER",
-            "REST"
-          ],
-          "line": 16
+          "line": 8
         }
       ]
     },
@@ -135,7 +149,7 @@
           "any": [
             "certificate pinning"
           ],
-          "line": 710
+          "line": 693
         }
       ]
     },
@@ -161,23 +175,59 @@
       ]
     },
     {
-      "name": "CaseFiles",
-      "repo": "https://github.com/Yash-Awasthi/CaseFiles",
-      "claim": "30-challenge CTF on Cloudflare Workers where every player gets unique, traceable evidence.",
+      "name": "Warp Lane",
+      "repo": "https://github.com/Yash-Awasthi/WarpLane",
+      "claim": "Fail-open Cloudflare WARP lane for OpenCode on Windows: a loopback proxy scoped to OpenCode's process tree, with a reaper that cleans up after a crash.",
       "claim_source": [
         {
           "file": "README.md",
           "any": [
-            "thirty sequential challenges"
+            "A WARP lane for OpenCode on Windows"
           ],
-          "line": 5
+          "line": 3
         },
         {
           "file": "README.md",
           "any": [
-            "traced back to their owner"
+            "Fail-open is the first rule"
           ],
-          "line": 7
+          "line": 110
+        }
+      ]
+    },
+    {
+      "name": "PokéIO",
+      "repo": "https://github.com/Yash-Awasthi/Poke.io",
+      "claim": "Slither.io-style Pokémon battle arena in the browser; one simulation runs offline and on a LAN server that holds up to 30 players.",
+      "claim_source": [
+        {
+          "file": "README.md",
+          "any": [
+            "slither.io-style"
+          ],
+          "line": 3
+        },
+        {
+          "file": "README.md",
+          "any": [
+            "up to 30 players"
+          ],
+          "line": 39
+        }
+      ]
+    },
+    {
+      "name": "Sign Setu",
+      "repo": "https://github.com/Yash-Awasthi/sign-setu",
+      "claim": "Offline Android aid for police talking to a deaf or non-verbal person: a 3D character signs, typed text is played in Indian Sign Language order, and signed answers are read on the phone.",
+      "claim_source": [
+        {
+          "file": "README.md",
+          "any": [
+            "An offline Android app that helps a police officer",
+            "SQLCipher"
+          ],
+          "line": 3
         }
       ]
     },
@@ -198,19 +248,47 @@
       ]
     },
     {
-      "name": "LobIQ",
-      "repo": "https://github.com/Yash-Awasthi/LobIQ",
-      "claim": "Limit order book intelligence in C++23: replays Nasdaq ITCH days, paper-trades a live prediction market and scores microstructure research out of sample.",
-      "live": "https://yash-awasthi.github.io/LobIQ/",
+      "name": "AdapFit",
+      "repo": "https://github.com/Yash-Awasthi/AdapFit",
+      "claim": "FastAPI + React Native recovery engine: train, reduce, recover or rest, from each user's own baseline.",
       "claim_source": [
         {
           "file": "README.md",
           "any": [
-            "C++23",
-            "TotalView-ITCH",
-            "Polymarket"
+            "personal baseline"
           ],
-          "line": 8
+          "line": 71
+        },
+        {
+          "file": "backend/app/services/fitness/daily_decision.py",
+          "any": [
+            "TRAIN",
+            "REDUCE",
+            "RECOVER",
+            "REST"
+          ],
+          "line": 16
+        }
+      ]
+    },
+    {
+      "name": "CaseFiles",
+      "repo": "https://github.com/Yash-Awasthi/CaseFiles",
+      "claim": "30-challenge CTF on Cloudflare Workers where every player gets unique, traceable evidence.",
+      "claim_source": [
+        {
+          "file": "README.md",
+          "any": [
+            "thirty sequential challenges"
+          ],
+          "line": 5
+        },
+        {
+          "file": "README.md",
+          "any": [
+            "traced back to their owner"
+          ],
+          "line": 7
         }
       ]
     },
@@ -253,21 +331,5 @@
     "Docker",
     "Three.js"
   ],
-  "archive": [
-    {
-      "name": "sign-setu",
-      "repo": "https://github.com/Yash-Awasthi/sign-setu",
-      "claim": "Offline Android aid for police talking to a deaf or non-verbal person: a 3D character signs, typed text is played in Indian Sign Language order, sessions sit in an encrypted SQLCipher database.",
-      "claim_source": [
-        {
-          "file": "README.md",
-          "any": [
-            "An offline Android app that helps a police officer",
-            "SQLCipher"
-          ],
-          "line": 3
-        }
-      ]
-    }
-  ]
+  "archive": []
 }

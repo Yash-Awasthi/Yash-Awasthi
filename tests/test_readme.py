@@ -62,12 +62,15 @@ class ArchiveTest(unittest.TestCase):
     def setUp(self):
         self.data = gen.load()
 
+    # a fixed entry: the live archive may be empty
+    ARCHIVE = [{"name": "Old", "repo": "https://github.com/Yash-Awasthi/Old", "claim": "An earlier project."}]
+
     def test_the_archive_is_collapsed_and_counts_itself(self):
-        block = gen.render_archive(self.data["archive"])
+        block = gen.render_archive(self.ARCHIVE)
         self.assertTrue(block.startswith("<details>"))
-        self.assertIn(f"<summary>Earlier work ({len(self.data['archive'])})</summary>", block)
+        self.assertIn(f"<summary>Earlier work ({len(self.ARCHIVE)})</summary>", block)
         self.assertTrue(block.endswith("</details>"))
-        for a in self.data["archive"]:
+        for a in self.ARCHIVE:
             self.assertIn(f"[**{a['name']}**]({a['repo']})", block)
 
     def test_no_archive_renders_nothing_at_all(self):

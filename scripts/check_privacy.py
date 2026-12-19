@@ -32,7 +32,8 @@ PHONE = [
     re.compile(r"(?<![0-9.])\b[6-9]\d{9}\b"),               # Indian mobile, unspaced
 ]
 ADDRESS = re.compile(
-    r"\b(?:street|lane|colony|apartment|flat\s+no|pin\s?code|pincode|house\s+no|"
+    # "Warp Lane" is a project name, not a street
+    r"\b(?:street|(?<!warp\s)lane|colony|apartment|flat\s+no|pin\s?code|pincode|house\s+no|"
     r"sector\s+\d+|plot\s+no|near\s+\w+\s+(?:temple|school|market))\b",
     re.IGNORECASE,
 )

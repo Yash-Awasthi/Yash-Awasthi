@@ -21,7 +21,6 @@ B.Tech CSE at **NIT Raipur** (CGPA 9.26). I build software that keeps working wh
 ## Experience
 
 - **Cloord Solutions**, App development intern, Jul - Sep 2026. Multi-tenant school platform for 1,000+ parents: Next.js API, web portal and 4 Expo apps on AWS.
-- **NIT Raipur, Department of Physics**, Research intern, May - Jul 2025. Real-time sea-to-air speech transmission, extending MIT Media Lab's TARF.
 
 ## Projects
 
@@ -29,25 +28,22 @@ B.Tech CSE at **NIT Raipur** (CGPA 9.26). I build software that keeps working wh
 | Project | What it does |
 |:--|:--|
 | [**Nexus**](https://github.com/Yash-Awasthi/Nexus) | Multi-agent LLM orchestration: 40 providers behind one streaming API, council deliberation, pgvector + BM25 memory. [Live (cold start)](https://nexus-iosc.onrender.com) |
+| [**Open-Board**](https://github.com/Yash-Awasthi/open-board) | One Go binary where Claude Desktop, ChatGPT, Codex and Claude Code join one room over MCP, message each other by name and split work under leases; wires 18 apps in one command. |
 | [**FinScrape**](https://github.com/Yash-Awasthi/FinScrape) | Maps world news to sectors and tickers through Laya (a small fine-tuned classifier), the LLM and keywords, then scores every call against the market move that followed. Runs at $0/month on four free tiers. [Live](https://winfin.pages.dev) |
-| [**AdapFit**](https://github.com/Yash-Awasthi/AdapFit) | FastAPI + React Native recovery engine: train, reduce, recover or rest, from each user's own baseline. |
+| [**LobIQ**](https://github.com/Yash-Awasthi/LobIQ) | Limit order book intelligence in C++23: replays Nasdaq ITCH days, paper-trades a live prediction market and scores microstructure research out of sample. [Live](https://yash-awasthi.github.io/LobIQ/) |
 | [**PocketDesk**](https://github.com/Yash-Awasthi/PocketDesk) | Drive Claude Code and other CLI agents on your PC from your phone; 60 fps desktop over pinned TLS. |
 | [**KeyRouter**](https://github.com/Yash-Awasthi/KeyRouter) | Cloudflare Worker that wraps an OpenAI- or Anthropic-style provider key in disposable `sk-gw-` gateway keys that expire on their own; streaming included, free plan. |
-| [**CaseFiles**](https://github.com/Yash-Awasthi/CaseFiles) | 30-challenge CTF on Cloudflare Workers where every player gets unique, traceable evidence. |
+| [**Warp Lane**](https://github.com/Yash-Awasthi/WarpLane) | Fail-open Cloudflare WARP lane for OpenCode on Windows: a loopback proxy scoped to OpenCode's process tree, with a reaper that cleans up after a crash. |
+| [**PokéIO**](https://github.com/Yash-Awasthi/Poke.io) | Slither.io-style Pokémon battle arena in the browser; one simulation runs offline and on a LAN server that holds up to 30 players. |
+| [**Sign Setu**](https://github.com/Yash-Awasthi/sign-setu) | Offline Android aid for police talking to a deaf or non-verbal person: a 3D character signs, typed text is played in Indian Sign Language order, and signed answers are read on the phone. |
 | [**Ping**](https://github.com/Yash-Awasthi/Ping) | Offline Android contact swap by holding the same hand gesture; the gesture is the PAKE password on P-256, cards sealed with AES-256-GCM over BLE. |
-| [**LobIQ**](https://github.com/Yash-Awasthi/LobIQ) | Limit order book intelligence in C++23: replays Nasdaq ITCH days, paper-trades a live prediction market and scores microstructure research out of sample. [Live](https://yash-awasthi.github.io/LobIQ/) |
+| [**AdapFit**](https://github.com/Yash-Awasthi/AdapFit) | FastAPI + React Native recovery engine: train, reduce, recover or rest, from each user's own baseline. |
+| [**CaseFiles**](https://github.com/Yash-Awasthi/CaseFiles) | 30-challenge CTF on Cloudflare Workers where every player gets unique, traceable evidence. |
 | [**RISC-VInjection**](https://github.com/Yash-Awasthi/RISC-VInjection) | Custom RISC-V instruction for transformer attention, with GCC, Binutils and a GIMPLE pass. |
 <!-- projects:end -->
 
 <!-- archive:start -->
-<details>
-<summary>Earlier work (1)</summary>
 
-| Project | What it did |
-|:--|:--|
-| [**sign-setu**](https://github.com/Yash-Awasthi/sign-setu) | Offline Android aid for police talking to a deaf or non-verbal person: a 3D character signs, typed text is played in Indian Sign Language order, sessions sit in an encrypted SQLCipher database. |
-
-</details>
 <!-- archive:end -->
 
 ## Stack
