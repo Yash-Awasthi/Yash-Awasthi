@@ -20,8 +20,8 @@
       },
       {
         "label": "Resume",
-        "url": "https://yash-portfolio-nine-navy.vercel.app/Yash-Vaibhav-Awasthi-Resume.pdf",
-        "alt": "Resume — PDF on the portfolio site",
+        "url": "https://yash-portfolio-nine-navy.vercel.app/resume",
+        "alt": "Resume — web version on the portfolio site",
         "color": "0e7b3b",
         "logo": "readthedocs"
       },

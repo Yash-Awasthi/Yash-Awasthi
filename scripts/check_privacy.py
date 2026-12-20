@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
 ASSETS = ROOT / "assets"
-RESUME = "https://yash-portfolio-nine-navy.vercel.app/Yash-Vaibhav-Awasthi-Resume.pdf"
+RESUME = "https://yash-portfolio-nine-navy.vercel.app/resume"
 
 PHONE = [
     re.compile(r"\+91[\s\-()]?\d{5}[\s\-]?\d{5}"),          # +91 XXXXX XXXXX
