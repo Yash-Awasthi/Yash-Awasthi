@@ -1206,7 +1206,7 @@ function buildScene() {
   const sun = new THREE.DirectionalLight(theme === 'dark' ? 0xa9c8ff : 0xfff4d8, theme === 'dark' ? 0.62 : 0.72);
   sun.position.set(DATA.span * 0.3, 28, 20);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(SHOT ? 4096 : 1024, SHOT ? 4096 : 1024);
+  sun.shadow.mapSize.set(SHOT ? 2048 : 1024, SHOT ? 2048 : 1024);
   const d = Math.max(DATA.span, 16) * 0.65;
   sun.shadow.camera.left = -d; sun.shadow.camera.right = d;
   sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d;
@@ -2009,6 +2009,42 @@ window.addEventListener('keydown', e => {
   if (e.key === ' ') { e.preventDefault(); document.getElementById('pauseBtn').click(); }
 });
 
+// Pose every moving thing at time t of a loop of length T. Each motion is snapped to a
+// whole number of cycles per loop, and cars run evenly spaced, so frame T equals frame 0.
+let carLoop = null;
+function poseAt(t, T) {
+  const TAU = Math.PI * 2;
+  const q = (w, min) => Math.max(min, Math.round(w * T / TAU)) * TAU / T;
+  for (const f of anim.flow) {
+    const sp = Math.max(1, Math.round(f.speed * T / 6.4)) * 6.4 / T;
+    f.obj.position.z = 0.4 + ((f.z0 + t * sp) % 6.4);
+  }
+  for (const b of anim.bob) b.obj.position.y = b.base + Math.sin(t * q(1.7, 1) + b.phase) * (b.amp || 0.035);
+  for (const d of anim.drift) {
+    if (d.kind === 'x') d.obj.position.x = d.baseX + Math.sin(t * q(d.speed, 0) + d.baseX) * d.amp;
+    else if (d.kind === 'sway') d.obj.rotation.z = Math.sin(t * q(1.3, 1) + d.phase) * 0.035;
+    else if (d.kind === 'y') {
+      d.obj.position.y = d.baseY + Math.sin(t * q(d.speed, 0)) * 0.35;
+      d.obj.position.x = d.baseX + Math.sin(t * q(d.speed * 1.4, 0)) * d.ampX;
+    }
+  }
+  for (const s of anim.spin) s.obj.rotation.y = t * q(s.rate, 1);
+  for (const b of anim.blink) b.obj.visible = ((t * Math.max(1, Math.round(1.4 * T)) / T + b.phase) % 1) > 0.25;
+  const L = DATA.span + 1.6;
+  if (!carLoop) {
+    carLoop = new Map();
+    for (const dir of [1, -1]) {
+      const cars = anim.cars.filter(c => c.dir === dir);
+      cars.forEach((c, i) => carLoop.set(c, { x0: -L / 2 + (i + 0.5) * L / cars.length, step: L / cars.length }));
+    }
+  }
+  for (const car of anim.cars) {
+    const p = carLoop.get(car);
+    const x = p.x0 + car.dir * p.step * t / T;
+    car.obj.position.x = DATA.span / 2 + ((((x + L / 2) % L) + L) % L) - L / 2;
+  }
+}
+
 function fitShot() {
   const x0 = SHOT.range === '3m' ? DATA.recentU0 - 0.05 : -0.3;
   const x1 = DATA.span + 0.3;
@@ -2059,7 +2095,9 @@ if (initRenderer()) {
     paused = true; simTime = 3.2;
     buildScene();
     const crop = fitShot();
-    window.__capture = (type, quality) => {
+    window.__crop = crop;
+    window.__capture = (type, quality, t, loop) => {
+      if (loop) poseAt(t, loop);
       renderer.render(scene, camera);
       const out = document.createElement('canvas');
       out.width = crop.sw; out.height = crop.sh;

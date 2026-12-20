@@ -45,7 +45,7 @@ the archive is checked like the table.
 ### Refresh the city
 
 ```bash
-GITHUB_TOKEN=$(gh auth token) uv run --with playwright python city3d/render.py Yash-Awasthi
+GITHUB_TOKEN=$(gh auth token) uv run --with playwright --with pillow python city3d/render.py Yash-Awasthi
 ```
 
 The nightly workflow does both for you; run it by hand only to check a change or to

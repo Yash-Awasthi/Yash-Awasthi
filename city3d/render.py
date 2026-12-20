@@ -1,6 +1,8 @@
-"""Render the 3D city to the README stills: full year and last 3 months, 45 degree and top view.
+"""Render the 3D city to looping animated WebPs for the README.
 
-    GITHUB_TOKEN=... uv run --with playwright python city3d/render.py <login> [--out DIR] [--no-fetch]
+Four views (full year and last 3 months, 3D and top) in day and night.
+
+    GITHUB_TOKEN=... uv run --with playwright --with pillow python city3d/render.py <login> [--out DIR] [--no-fetch]
 
 Writes city-<range>-<view>-<theme>.webp. Without a token (or with --no-fetch) only the
 base snapshot is drawn.
@@ -9,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import io
 import json
 import os
 import subprocess
@@ -22,14 +25,19 @@ sys.path.insert(0, str(HERE.parent / "scripts"))
 
 from citykit import FetchError, fetch  # noqa: E402
 
-# (range, view, width, height) of the render; the page crops each still to the city's bounds.
+# (range, view, width, height) of the render; the page crops each frame to the city's bounds.
 SHOTS = (
-    ("full", "iso", 2400, 700),
-    ("full", "top", 2400, 520),
-    ("3m", "iso", 1600, 900),
-    ("3m", "top", 1600, 900),
+    ("full", "iso", 1800, 530),
+    ("full", "top", 1800, 400),
+    ("3m", "iso", 1800, 1000),
+    ("3m", "top", 1500, 920),
 )
 THEMES = ("light", "dark")
+LOOP_S = 6.0
+FPS = 10
+QUALITY = 72
+# camo, GitHub's image proxy, refuses anything over 5 MB.
+MAX_BYTES = 4_500_000
 
 
 def build(live: Path | None, today: str, html: Path) -> None:
@@ -39,28 +47,41 @@ def build(live: Path | None, today: str, html: Path) -> None:
     subprocess.run(cmd, check=True)
 
 
+def encode(frames: list, path: Path) -> None:
+    frames[0].save(path, format="WEBP", save_all=True, append_images=frames[1:],
+                   duration=round(1000 / FPS), loop=0, quality=QUALITY, method=6,
+                   minimize_size=True, allow_mixed=True)
+
+
 def shoot(html: Path, out: Path) -> list[Path]:
+    from PIL import Image
     from playwright.sync_api import sync_playwright
 
     out.mkdir(parents=True, exist_ok=True)
     written = []
+    n = round(LOOP_S * FPS)
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader",
                                           "--ignore-gpu-blocklist"])
         for rng, view, w, h in SHOTS:
             for theme in THEMES:
+                name = f"{rng}/{view}/{theme}"
                 page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
                 errors = []
                 page.on("pageerror", lambda e, errors=errors: errors.append(str(e)))
                 page.goto(f"{html.as_uri()}?shot=1&theme={theme}&view={view}&range={rng}")
                 page.wait_for_function("typeof window.__capture === 'function'", timeout=60000)
+                frames = []
+                for i in range(n):
+                    url = page.evaluate("([t, T]) => window.__capture('image/png', 1, t, T)",
+                                        [i * LOOP_S / n, LOOP_S])
+                    frames.append(Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1]))).convert("RGB"))
                 if errors:
-                    raise RuntimeError(f"{rng}/{view}/{theme}: {errors[0]}")
-                url = page.evaluate("() => window.__capture('image/webp', 0.9)")
-                if not url.startswith("data:image/webp;base64,"):
-                    raise RuntimeError(f"{rng}/{view}/{theme}: browser did not encode WebP")
+                    raise RuntimeError(f"{name}: {errors[0]}")
                 path = out / f"city-{rng}-{view}-{theme}.webp"
-                path.write_bytes(base64.b64decode(url.split(",", 1)[1]))
+                encode(frames, path)
+                if path.stat().st_size > MAX_BYTES:
+                    raise RuntimeError(f"{name}: {path.stat().st_size:,} B is over the {MAX_BYTES:,} B camo budget")
                 written.append(path)
                 page.close()
         browser.close()
@@ -84,7 +105,7 @@ def main() -> int:
             try:
                 weeks = fetch(args.user, token)
             except FetchError as e:
-                print(f"render.py: {e} (stills left untouched)", file=sys.stderr)
+                print(f"render.py: {e} (images left untouched)", file=sys.stderr)
                 return 1
             live = Path(tmp) / "live.json"
             live.write_text(json.dumps(weeks), encoding="utf-8")

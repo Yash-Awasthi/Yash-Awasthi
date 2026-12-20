@@ -16,7 +16,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     permissions:
       contents: write
 
@@ -31,7 +31,7 @@ jobs:
         run: uv run --with playwright==1.66.1 playwright install --with-deps chromium
 
       - name: Render the stills
-        run: uv run --with playwright==1.66.1 python city3d/render.py ${{ github.repository_owner }} --out "$RUNNER_TEMP/city"
+        run: uv run --with playwright==1.66.1 --with pillow==13.0.0 python city3d/render.py ${{ github.repository_owner }} --out "$RUNNER_TEMP/city"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

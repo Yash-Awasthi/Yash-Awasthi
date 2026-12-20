@@ -12,7 +12,7 @@ distinction matters: an untested claim of accessibility is just a hope.
 | Both themes are covered | all four views exist in light and dark, so neither scheme shows a mismatched image | `check_city_stills()` |
 | Badge text stays readable | white on every badge colour is at least 4.5:1 (measured: 5.68, 5.84, 5.36, 4.90) | `check_badge_contrast()` |
 | The six green levels survive colour-blindness | simulated deuteranopia, adjacent CIELAB ΔE ≥ 14.7, whole ramp 67–78 | `tests/test_city.py` → `ColourBlindTest` |
-| Nothing on the page moves | the city images are still WebP renders, so there is no motion to reduce | `city3d/render.py` |
+| Motion stays gentle and only one view is shown at a time | each city image is a 6 s seamless loop with no flashing; the views sit in exclusive `<details>` toggles | `city3d/render.py` |
 | The page does not scroll sideways on a phone | 360 px viewport: `scrollWidth == innerWidth`, table 278 px inside a 278 px wrapper | measured with Chromium, recorded in `plan.md` (M5.1.4) |
 | No placeholder content, no empty links | `check_no_placeholders()` | `scripts/check_page.py` |
 
@@ -23,6 +23,8 @@ distinction matters: an untested claim of accessibility is just a hope.
   is checked in the README, not in a screen reader's output.
 - **One browser engine.** Everything measured above was measured in Chromium. Firefox
   and Safari render GitHub's README identically in principle, but this has not been checked there.
+- **Reduced motion is not honoured.** An animated WebP in a README cannot read
+  `prefers-reduced-motion`; closing the toggle is the only way to stop it.
 - **No Windows High Contrast / forced-colors testing.** The city's palette would be
   replaced by the system palette, and nobody has looked at it in that mode.
 - **No zoom testing beyond 200 %** or a text-only enlargement pass.

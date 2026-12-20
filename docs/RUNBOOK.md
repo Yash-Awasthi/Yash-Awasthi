@@ -19,7 +19,7 @@ gh run view <run-id> --log-failed
 **Fix:** run it by hand with the same inputs, and read the one-line reason it prints:
 
 ```bash
-GITHUB_TOKEN=$(gh auth token) uv run --with playwright python city3d/render.py Yash-Awasthi
+GITHUB_TOKEN=$(gh auth token) uv run --with playwright --with pillow python city3d/render.py Yash-Awasthi
 ```
 
 The job pushes nothing unless all eight stills render, so a failed run leaves the
