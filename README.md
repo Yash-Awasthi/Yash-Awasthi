@@ -15,7 +15,7 @@ Software engineer · backends, AI systems, mobile apps
 B.Tech CSE at **NIT Raipur** (CGPA 9.26). I build software that keeps working when things fail: backends that settle payments exactly once, streams that resume where the network dropped them, and models scored against what actually happened.
 
 <!-- now:start -->
-**Now:** [**Poke.io**](https://github.com/Yash-Awasthi/Poke.io) Last push 2026-12-19.
+**Now:** [**Poke.io**](https://github.com/Yash-Awasthi/Poke.io) Last push 2026-12-20.
 <!-- now:end -->
 
 ## Experience
@@ -66,5 +66,5 @@ Oracle Agentic AI Foundations Associate · Redis Associate Software Operator · 
 </picture>
 
 <!-- city:start -->
-2,954 contributions on 84 active days, 2025-12-14 to 2026-12-19 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,038)
+3,177 contributions on 85 active days, 2025-12-21 to 2026-12-20 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,038)
 <!-- city:end -->
