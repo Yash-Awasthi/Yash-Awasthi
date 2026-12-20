@@ -2,22 +2,31 @@
 from __future__ import annotations
 
 
-# One week steps along WEEK (right and slightly up, into the distance); one weekday steps along DAY
-# (right and down, toward the viewer). Sunday is the back row, Saturday the front.
-WEEK = (15.0, -3.2)
-DAY = (8.0, 6.6)
+# One week steps straight along WEEK (level, left to right, so the latest week is nearest on the right);
+# one weekday steps along DAY (right and down, toward the viewer). Sunday is the back row,
+# Saturday the front.
+WEEK = (15.0, 0.0)
+DAY = (7.6, 4.9)
 FOOT = 0.8          # share of a cell a building's footprint covers; the rest is street
-MAX_H = 150         # height of the busiest day's tower
-RIVER = 2.0         # cells one run of quiet weeks occupies, however long the run
+MAX_H = 84          # height of the busiest day's tower (kept modest so the city stays readable)
 SLAB = 9            # thickness of the ground plate
 ROWS = 7
-PAD_L, PAD_T, PAD_B, PAD_R = 28, 92, 92, 28  # PAD_T holds the stats panel, PAD_B the road and legend
+PAD_L, PAD_T, PAD_B, PAD_R = 28, 20, 92, 28
+
+# A river's width follows how long the quiet spell was: 1 week is a creek, 17 weeks a broad river.
+RIVER_BASE = 0.45
+RIVER_PER_WEEK = 0.6
+
+
+def river_width(count):
+    """Width in week units of a run of `count` quiet weeks."""
+    return RIVER_BASE + RIVER_PER_WEEK * count
 
 
 def layout(weeks):
     """Weeks become ("w", u, days) columns; each run of empty weeks becomes one ("r", u, count) river.
 
-    `u` is the column's offset in week units, so a long quiet stretch costs the same width as a short one.
+    `u` is the column's offset in week units; a river grows wider the longer the quiet run was.
     """
     items, u = [], 0.0
     for w in weeks:
@@ -25,10 +34,12 @@ def layout(weeks):
             items.append(("w", u, w))
             u += 1
         elif items and items[-1][0] == "r":
-            items[-1] = ("r", items[-1][1], items[-1][2] + 1)
+            count = items[-1][2] + 1
+            items[-1] = ("r", items[-1][1], count)
+            u = items[-1][1] + river_width(count)
         else:
             items.append(("r", u, 1))
-            u += RIVER
+            u += river_width(1)
     return items, u
 
 

@@ -14,11 +14,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from citykit import (THEMES, FetchError, __version__, caption, fetch,  # noqa: E402
-                     filter_year, layout, parse_calendar, render, stats, summary,
+                     filter_year, layout, parse_calendar, render, render_top, stats, summary,
                      unsafe_refs, write_assets)
 
 __all__ = ["THEMES", "FetchError", "caption", "fetch", "filter_year", "layout", "parse_calendar",
-           "render", "stats", "summary", "unsafe_refs", "write_assets"]
+           "render", "render_top", "stats", "summary", "unsafe_refs", "write_assets"]
 
 
 def commit_sha() -> str:

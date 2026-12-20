@@ -9,8 +9,7 @@ things you are likely to do, and how to tell you did them right.
 | File | What it decides |
 |:--|:--|
 | `projects.json` | every claim, every badge, the stack line, the archive — the single source of the data blocks |
-| `README.md` | prose, headings, the banner, the images; the generated blocks between `<!-- kind:start -->` and `<!-- kind:end -->` |
-| `now.json` | the "Now:" line (written by `scripts/gen_now.py` from the GitHub API) |
+| `README.md` | prose, headings, the images; the generated blocks between `<!-- kind:start -->` and `<!-- kind:end -->` |
 | `assets/city-*.svg` | the contribution city, light and dark (written by `.github/city.py`) |
 | `assets/city-stats.json` | the numbers behind the caption under the city |
 | `scripts/gen_readme.py` | renders the data into README; `--check` fails on drift |

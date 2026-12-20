@@ -13,7 +13,7 @@ distinction matters: an untested claim of accessibility is just a hope.
 | The drawing says what its geometry means | a legend line inside both SVGs: a tower is one day, its height the contributions of that day, a river a run of quiet weeks | `check_city_encoder()` |
 | Badge text stays readable | white on every badge colour is at least 4.5:1 (measured: 5.68, 5.84, 5.36, 4.90) | `check_badge_contrast()` |
 | The six green levels survive colour-blindness | simulated deuteranopia, adjacent CIELAB ΔE ≥ 14.7, whole ramp 67–78 | `tests/test_city.py` → `ColourBlindTest` |
-| Nothing moves for readers who ask for less motion | `@media (prefers-reduced-motion: reduce)` stops every animation and makes the buildings visible | `tests/test_city.py` → `LegendTest` |
+| `@media (prefers-reduced-motion: reduce)` stops the entrance rise/fade and makes the buildings visible; ambient motion (water, traffic, trees, lifts) stays on | `tests/test_city.py` → `LegendTest`, `LayoutAndSceneTest` |
 | The page does not scroll sideways on a phone | 360 px viewport: `scrollWidth == innerWidth`, table 278 px inside a 278 px wrapper | measured with Chromium, recorded in `plan.md` (M5.1.4) |
 | No placeholder content, no empty links | `check_no_placeholders()` | `scripts/check_page.py` |
 

@@ -16,9 +16,15 @@ ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
 ASSETS = ROOT / "assets"
 
-# Budgets. M3.2 tightened the SVG budget to 100 KiB per theme; both assets sat at
-# 94,237 B and 84,777 B on 2026-11-23, so the slack is real, not accidental.
-SVG_BUDGET = 102_400
+
+def view_key(name: str) -> str:
+    """Pair theme files by view: city, city-3m, city-top, city-top-3m."""
+    return re.sub(r"-(light|dark)\.svg$", "", name)
+
+# Budgets. The richer animated drawing (merges, pools, ponds, day/night props and
+# seeded sky/roof life) sits around 113–122 KiB per theme, so the 128 KiB ceiling
+# leaves slack for a slightly busier year.
+SVG_BUDGET = 131_072
 # §12 of plan.md: 40–60 lines at W1, 60–90 at W2. The collapsed archive (M4.2.2)
 # and the generated Now line are why this moved; raising it again is a reviewed change.
 README_MAX_LINES = 80
@@ -85,15 +91,22 @@ def check_theme_geometry() -> list[str]:
             boxes[svg.name] = box
     if len(boxes) < 2:
         return problems + ["expected one SVG per theme in assets/"]
-    ref_name, ref = next(iter(boxes.items()))
+    views = {}
     for name, box in boxes.items():
-        for attr in ("viewBox", "width", "height"):
-            a = ref[attr].group(1) if ref[attr] else None
-            b = box[attr].group(1) if box[attr] else None
-            if a != b:
-                problems.append(f"{name} {attr}={b!r} differs from {ref_name} {attr}={a!r}")
-    if not problems:
-        print(f"ok   box   {', '.join(boxes)} share viewBox {ref['viewBox'].group(1)}")
+        views.setdefault(view_key(name), {})[name] = box
+    for key, pair in sorted(views.items()):
+        if len(pair) < 2:
+            problems.append(f"view {key} has only {', '.join(pair)}")
+            continue
+        ref_name, ref = next(iter(pair.items()))
+        for name, box in pair.items():
+            for attr in ("viewBox", "width", "height"):
+                a = ref[attr].group(1) if ref[attr] else None
+                b = box[attr].group(1) if box[attr] else None
+                if a != b:
+                    problems.append(f"{name} {attr}={b!r} differs from {ref_name} {attr}={a!r}")
+        if not problems:
+            print(f"ok   box   {', '.join(sorted(pair))} share viewBox {ref['viewBox'].group(1)}")
     return problems
 
 
@@ -186,8 +199,12 @@ def check_accessible_names() -> list[str]:
             problems.append(f"{svg.name} <desc> states no date range")
         if not re.search(r'aria-labelledby="ct cd"', text):
             problems.append(f"{svg.name} does not point aria-labelledby at its title and desc")
-    if len(set(totals.values())) > 1:
-        problems.append(f"themes disagree on the total: {totals}")
+    by_view = {}
+    for name, total in totals.items():
+        by_view.setdefault(view_key(name), set()).add(total)
+    for key, vals in by_view.items():
+        if len(vals) > 1:
+            problems.append(f"themes disagree on the total for {key}: {sorted(vals)}")
     if not problems:
         print(f"ok   a11y  {', '.join(f'{k} {v}' for k, v in totals.items())} with title, desc, dates")
     return problems
@@ -202,17 +219,18 @@ def check_city_encoder() -> list[str]:
         problems.append("README.md has no <!-- city:start --> … <!-- city:end --> caption")
     for svg in sorted(ASSETS.glob("city-*.svg")):
         text = svg.read_text(encoding="utf-8")
-        if "Each tower is one day" not in text:
-            problems.append(f"{svg.name} has no legend stating what a tower's height means")
+        expected = "Each roof is one day" if "top" in svg.name else "Each tower is one day"
+        if expected not in text:
+            problems.append(f"{svg.name} has no legend ({expected!r})")
         if "prefers-reduced-motion:reduce" not in text:
             problems.append(f"{svg.name} animates without a prefers-reduced-motion rule")
-        if caption:
+        if caption and view_key(svg.name) == "city":
             title = re.search(r'<title id="ct"[^>]*>([^<]*)</title>', text)
             stated = re.search(r"([\d,]+) contributions", caption.group(1))
             if title and stated and stated.group(1) not in title.group(1):
                 problems.append(f"{svg.name} title says {title.group(1)!r} but the caption under it "
                                 f"says {stated.group(1)} contributions")
-            notes.append(svg.name)
+        notes.append(svg.name)
     if not problems and caption:
         print(f"ok   image legend in {len(notes)} themes, reduced-motion rule present, "
               f"caption matches the title total")
@@ -232,14 +250,21 @@ def check_provenance() -> list[str]:
             problems.append(f"{svg.name} carries no `citykit <version> · data <first>..<last> · commit <sha>` comment")
             continue
         version, first, last, commit = match.groups()
-        found[svg.name] = f"v{version} {first}..{last} at {commit}"
+        found[svg.name] = (version, first, last, commit)
         title = re.search(r'<title id="ct"[^>]*>([^<]*)</title>', svg.read_text(encoding="utf-8"))
         if title and first[:4] not in title.group(1):
             problems.append(f"{svg.name} provenance says data starts {first} but the title says {title.group(1)!r}")
-    if len(set(v.split(' at ')[0] for v in found.values())) > 1:
-        problems.append(f"the two themes disagree on their data range: {found}")
+    by_view = {}
+    for name, rec in found.items():
+        by_view.setdefault(view_key(name), set()).add(rec)
+    for key, recs in by_view.items():
+        if len(recs) > 1:
+            problems.append(f"the two themes disagree on provenance for {key}: {sorted(recs)}")
+    versions = {rec[0] for rec in found.values()}
+    if len(versions) > 1:
+        problems.append(f"assets disagree on generator version: {sorted(versions)}")
     if not problems:
-        print(f"ok   prov  {', '.join(f'{k} {v}' for k, v in found.items())}")
+        print(f"ok   prov  {len(found)} SVGs, {len(by_view)} views, generator v{sorted(versions)[0]}")
     return problems
 
 

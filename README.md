@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/master/assets/header.svg" width="100%" height="120" alt=""/>
-
 # Yash Vaibhav Awasthi
 
 Software engineer · backends, AI systems, mobile apps
@@ -13,10 +11,6 @@ Software engineer · backends, AI systems, mobile apps
 </div>
 
 B.Tech CSE at **NIT Raipur** (CGPA 9.26). I build software that keeps working when things fail: backends that settle payments exactly once, streams that resume where the network dropped them, and models scored against what actually happened.
-
-<!-- now:start -->
-**Now:** [**Poke.io**](https://github.com/Yash-Awasthi/Poke.io) Last push 2026-12-19.
-<!-- now:end -->
 
 ## Experience
 
@@ -65,6 +59,13 @@ Oracle Agentic AI Foundations Associate · Redis Associate Software Operator · 
   <img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/master/assets/city-light.svg" alt="Contribution history as a 3D city" width="100%"/>
 </picture>
 
+<p align="center">
+<a href="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/master/assets/city-light.svg"><img src="https://img.shields.io/badge/Full%20year-45%C2%B0-3d5bd9?style=flat-square&labelColor=555" alt="Full year — 45 degree city"/></a>
+<a href="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/master/assets/city-3m-light.svg"><img src="https://img.shields.io/badge/Last%203%20months-45%C2%B0-1d6f78?style=flat-square&labelColor=555" alt="Last 3 months — 45 degree city"/></a>
+<a href="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/master/assets/city-top-light.svg"><img src="https://img.shields.io/badge/Full%20year-top%20view-0e7b3b?style=flat-square&labelColor=555" alt="Full year — top view"/></a>
+<a href="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/master/assets/city-top-3m-light.svg"><img src="https://img.shields.io/badge/Last%203%20months-top%20view-237a94?style=flat-square&labelColor=555" alt="Last 3 months — top view"/></a>
+</p>
+
 <!-- city:start -->
-2,704 contributions on 83 active days, 2025-12-14 to 2026-12-19 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,038)
+3,189 contributions on 86 active days, 2025-12-21 to 2026-12-21 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,038)
 <!-- city:end -->

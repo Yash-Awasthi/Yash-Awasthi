@@ -103,11 +103,15 @@ class WriteTest(unittest.TestCase):
         import shutil
         shutil.rmtree(self.dir, ignore_errors=True)
 
-    def test_both_themes_are_written(self):
+    def test_all_views_and_themes_are_written(self):
         written = city.write_assets(self.WEEKS, self.dir)
         names = sorted(p.name for p in Path(self.dir).iterdir())
-        self.assertEqual(names, ["city-dark.svg", "city-light.svg", "city-stats.json"])
-        self.assertEqual(len(written), 3)  # two SVGs plus the facts the caption is rendered from
+        self.assertEqual(names, [
+            "city-3m-dark.svg", "city-3m-light.svg", "city-dark.svg", "city-light.svg",
+            "city-stats.json", "city-top-3m-dark.svg", "city-top-3m-light.svg",
+            "city-top-dark.svg", "city-top-light.svg",
+        ])
+        self.assertEqual(len(written), 9)  # four views x two themes plus the facts
 
     def test_a_render_crash_leaves_the_previous_assets_untouched(self):
         city.write_assets(self.WEEKS, self.dir)
@@ -386,6 +390,91 @@ class ColourBlindTest(unittest.TestCase):
                     self.assertGreater(self.delta_e(sim[i], sim[i + 1]), 10,
                                        "levels become indistinguishable for deuteranopes")
             self.assertGreater(self.delta_e(sim[0], sim[-1]), 40)
+
+class LayoutAndSceneTest(unittest.TestCase):
+    """Rivers scale with quiet runs; ponds, parks, merges and the day/night motion stay visible."""
+
+    @staticmethod
+    def weeks(rows):
+        from datetime import date, timedelta
+        start = date(2026, 1, 4)
+        return [[((start + timedelta(days=w * 7 + j)).isoformat(), n) for j, n in enumerate(row)]
+                for w, row in enumerate(rows)]
+
+    def test_a_longer_quiet_run_makes_a_wider_river(self):
+        from citykit.layout import river_width
+        self.assertGreater(river_width(5), river_width(3))
+        self.assertGreater(river_width(3), river_width(1))
+
+    def test_river_label_is_compact_and_river_grows_in_the_scene(self):
+        one = city.render(self.weeks([[0] * 7, [3] * 7]), "light")
+        three = city.render(self.weeks([[0] * 7, [0] * 7, [0] * 7, [3] * 7]), "light")
+        self.assertIn(">1wk<", one)
+        self.assertIn(">3wk<", three)
+        self.assertNotIn("wk quiet", three)
+        box_one = float(re.search(r'viewBox="0 0 ([\d.]+)', one).group(1))
+        box_three = float(re.search(r'viewBox="0 0 ([\d.]+)', three).group(1))
+        self.assertGreater(box_three - box_one, 15)
+
+    def test_a_two_by_two_empty_block_becomes_a_pond(self):
+        rows = [[1, 0, 0, 1, 1, 1, 1], [1, 0, 0, 1, 1, 1, 1]]
+        svg = city.render(self.weeks(rows), "dark")
+        self.assertIn("url(#pnd)", svg)
+        self.assertIn('<desc id="cd">', svg)
+
+    def test_adjacent_days_can_merge_with_varied_styles(self):
+        # The year fixture is dense enough to exercise every merge style deterministically.
+        weeks = city.parse_calendar(json.loads(FIXTURE.read_text(encoding="utf-8")))
+        svg = city.render(weeks, "light")
+        merged = re.findall(r"<title>\d+\+\d+ on ", svg)
+        self.assertGreaterEqual(len(merged), 2)
+        self.assertIn("url(#pl)", svg)
+        self.assertNotIn("Merged block", svg)
+        self.assertNotIn(" merged on ", svg)
+
+    def test_weeks_run_level_with_latest_on_the_right_and_in_front(self):
+        from citykit.layout import DAY, WEEK
+        self.assertEqual(WEEK[1], 0, "the week axis must have no slant")
+        self.assertGreater(DAY[1], 0, "Saturday sits in front of Sunday")
+        svg = city.render(self.weeks([[2, 0, 0, 0, 0, 0, 0], [0] * 7, [5, 0, 0, 0, 0, 0, 0]]), "light")
+        # separate weeks keep single titles; the newer week must paint after the older one
+        older = svg.index("2 on 2026-01-04")
+        newer = svg.index("5 on 2026-01-18")
+        self.assertLess(older, newer)
+
+    def test_ambient_motion_survives_reduced_motion_while_entrance_stops(self):
+        svg = city.render(self.weeks([[1, 2, 3, 4, 5, 6, 7], [0, 0, 0, 0, 0, 0, 0]]), "dark")
+        reduced = svg.split("@media (prefers-reduced-motion:reduce)", 1)[1].split("</style>", 1)[0]
+        self.assertIn(".b,.f{animation:none!important}", reduced)
+        self.assertIn(".b,.f{opacity:1!important;transform:none!important}", reduced)
+        for cls in (".c{", ".v{", ".g{", ".bo{", ".p{", ".rot{", ".sm{", ".sh{"):
+            self.assertNotIn(cls, reduced)
+        for name in ("@keyframes drive", "@keyframes flow", "@keyframes sway", "@keyframes bob",
+                     "@keyframes lift", "@keyframes stroll", "@keyframes spin", "@keyframes puff",
+                     "@keyframes shoot"):
+            self.assertIn(name, svg)
+
+
+class TopViewTest(unittest.TestCase):
+    def test_eagle_view_renders_roofs_without_the_merged_label(self):
+        weeks = city.parse_calendar(json.loads(FIXTURE.read_text(encoding="utf-8")))
+        for theme in city.THEMES:
+            svg = city.render_top(weeks, theme)
+            self.assertTrue(svg.startswith("<svg"))
+            self.assertTrue(svg.rstrip().endswith("</svg>"))
+            self.assertIn("Each roof is one day", svg)
+            self.assertNotIn("Merged block", svg)
+            self.assertNotIn(" merged on ", svg)
+            self.assertGreaterEqual(len(re.findall(r"<title>\d+ on ", svg)), 1)
+
+    def test_eagle_view_keeps_motion_and_reduced_motion_contract(self):
+        weeks = [[("2026-01-04", 4), ("2026-01-05", 0), ("2026-01-06", 2)]]
+        svg = city.render_top(weeks, "dark")
+        self.assertIn("@keyframes drive", svg)
+        self.assertIn("@keyframes flow", svg)
+        self.assertIn("@media (prefers-reduced-motion:reduce)", svg)
+        self.assertIn(".b,.f{opacity:1!important;transform:none!important}", svg)
+
 
 class ProvenanceTest(unittest.TestCase):
     """A stale image has to identify its own generator, data range and commit (M6.1.2)."""
