@@ -1,23 +1,14 @@
 name: Generate 3D Contribution City
 
 on:
-  # 02:30 UTC: late enough that the previous UTC day's count has settled, early enough
-  # that the banner is current for the European morning. See docs/CI.md.
+  # Twice a day so the newest day shows up the same day in both halves of the world.
   schedule:
-    - cron: "30 2 * * *"
+    - cron: "30 2,14 * * *"
   workflow_dispatch:
-    inputs:
-      year:
-        description: "Render only this calendar year (blank renders the last 52 weeks)"
-        required: false
-        default: ""
-        type: string
 
-# Least privilege by default: jobs that need to write opt in at job level.
 permissions:
   contents: read
 
-# A manual run must not race the cron: one run at a time, the queued one supersedes.
 concurrency:
   group: contrib-city
   cancel-in-progress: true
@@ -25,43 +16,34 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: write
 
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      # A floating python3 on the runner image is not a toolchain; pin it (docs/CI.md).
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.14.8"
 
-      - run: python3 .github/city.py ${{ github.repository_owner }} ${{ inputs.year && format('--year {0}', inputs.year) || '' }}
+      - name: Install Chromium
+        run: uv run --with playwright==1.66.1 playwright install --with-deps chromium
+
+      - name: Render the stills
+        run: uv run --with playwright==1.66.1 python city3d/render.py ${{ github.repository_owner }} --out "$RUNNER_TEMP/city"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # The page keeps itself current: the caption under the city and the table come
-      # from data, never from a hand edit. A --year run leaves the caption alone.
-      - name: Refresh the city caption
-        if: inputs.year == ''
-        run: python3 scripts/gen_readme.py --write
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Commit
+      # The stills live on an orphan branch with a single commit, so master keeps no image history.
+      - name: Publish to the city branch
         run: |
+          cd "$RUNNER_TEMP/city"
+          git init -q -b city
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets README.md
-          if git diff --cached --quiet; then
-            echo "assets unchanged; nothing to commit"
-            exit 0
-          fi
-          git commit -m "Update contribution city"
-          git fetch --quiet origin "$GITHUB_REF_NAME"
-          if [ "$(git rev-parse HEAD~1)" != "$(git rev-parse "origin/$GITHUB_REF_NAME")" ]; then
-            echo "::error::origin/$GITHUB_REF_NAME moved since checkout; refusing to push a stale city"
-            exit 1
-          fi
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          git add .
+          git commit -q -m "Update contribution city"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" city
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

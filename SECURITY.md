@@ -1,7 +1,7 @@
 # Security policy
 
 This repository is a public GitHub profile: a README, a contribution-city
-generator (`.github/city.py`), its committed SVG output, and the CI that guards
+generator (`city3d/`), its rendered stills on the `city` branch, and the CI that guards
 them. There is no server, no user data and no deployment of its own.
 
 ## Reporting a problem

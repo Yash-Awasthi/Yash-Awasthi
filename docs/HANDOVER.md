@@ -10,8 +10,7 @@ things you are likely to do, and how to tell you did them right.
 |:--|:--|
 | `projects.json` | every claim, every badge, the stack line, the archive — the single source of the data blocks |
 | `README.md` | prose, headings, the images; the generated blocks between `<!-- kind:start -->` and `<!-- kind:end -->` |
-| `assets/city-*.svg` | the contribution city, light and dark (written by `.github/city.py`) |
-| `assets/city-stats.json` | the numbers behind the caption under the city |
+| `city3d/` | the 3D city: `base_weeks.json` (curated snapshot), `build.py` (page), `render.py` (README stills) |
 | `scripts/gen_readme.py` | renders the data into README; `--check` fails on drift |
 | `scripts/check_claims.py` | every claim names a file and a line that still says it |
 | `scripts/pin_claims.py` | re-derives those line numbers from the code |
@@ -46,8 +45,7 @@ the archive is checked like the table.
 ### Refresh the city
 
 ```bash
-GITHUB_USER=Yash-Awasthi GITHUB_TOKEN=$(gh auth token) python3 .github/city.py
-python3 scripts/gen_readme.py --write   # the caption under the image
+GITHUB_TOKEN=$(gh auth token) uv run --with playwright python city3d/render.py Yash-Awasthi
 ```
 
 The nightly workflow does both for you; run it by hand only to check a change or to

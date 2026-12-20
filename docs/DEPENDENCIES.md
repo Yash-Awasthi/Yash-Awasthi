@@ -9,7 +9,7 @@ does.
 
 | Host | Serves | If it is down | Mitigation in the README |
 |---|---|---|---|
-| `raw.githubusercontent.com` | `city-dark.svg`, `city-light.svg` (2 URLs) | The contribution city is missing | Both are produced here by `.github/city.py`, whose code lives in `scripts/citykit/`. So the fix is a same-branch path change, not a dependency hunt. The city's numbers also exist in the GitHub contribution graph. |
+| `raw.githubusercontent.com` | `city-*.webp` on the `city` branch (8 URLs) | The contribution city is missing | All are rendered here by `city3d/render.py` and force-pushed to the `city` branch by `contrib-city.yml`; re-run the workflow. The numbers also exist in the GitHub contribution graph. |
 | `img.shields.io` | 4 badges (Portfolio, LinkedIn, Resume, Email) | The four links lose their coloured badges, so nothing clickable remains in their place | Each badge's `alt` names its destination (m1.2.1); the destinations are plain URLs that also appear in the resume and here in git history. |
 | `skillicons.dev` | The 14-icon stack strip (1 URL) | Icons vanish, leaving a gap | The stack is written out as text in the same section (`**Stack:** TypeScript · … · Three.js`), and the strip is decorative (`alt=""`). |
 
@@ -44,7 +44,7 @@ default change cannot restyle the page silently:
 |---|---|
 | `img.shields.io` | `style=flat-square` × 4, `logo`, `logoColor=white`, `labelColor=555` |
 | `skillicons.dev` | `perline=14`, `theme=dark` (skillicons' documented default — pinned so a default change cannot restyle the strip) |
-| `raw.githubusercontent.com` | exact branch (`master`) and file name |
+| `raw.githubusercontent.com` | exact branch (`city`) and file name |
 
 ## Terms and hotlinking (checked 2026-11-23)
 

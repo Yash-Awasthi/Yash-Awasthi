@@ -53,5 +53,14 @@ class ContrastTest(unittest.TestCase):
         self.assertEqual(page.check_badge_contrast(), [])
 
 
+class CityStillsTest(unittest.TestCase):
+    def test_the_shipped_readme_shows_every_still(self):
+        self.assertEqual(page.check_city_stills(), [])
+
+    def test_a_missing_theme_is_caught(self):
+        text = "\n".join(page.CITY_BASE + n for n in page.CITY_STILLS if not n.endswith("top-dark.webp"))
+        self.assertEqual(len(page.check_city_stills(text)), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -10,7 +10,7 @@ Software engineer · backends, AI systems, mobile apps
 
 </div>
 
-B.Tech CSE at **NIT Raipur** (CGPA 9.26). I build software that keeps working when things fail: backends that settle payments exactly once, streams that resume where the network dropped them, and models scored against what actually happened.
+B.Tech CSE at **NIT Raipur** (CGPA 9.31). I build software that keeps working when things fail: backends that settle payments exactly once, streams that resume where the network dropped them, and models scored against what actually happened.
 
 ## Experience
 
@@ -54,18 +54,23 @@ B.Tech CSE at **NIT Raipur** (CGPA 9.26). I build software that keeps working wh
 
 Oracle Agentic AI Foundations Associate · Redis Associate Software Operator · Hedera Certified Foundation
 
+## Progress
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/master/assets/city-dark.svg"/>
-  <img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/master/assets/city-light.svg" alt="Contribution history as a 3D city" width="100%"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-full-iso-dark.webp"/>
+  <img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-full-iso-light.webp" alt="Contributions over the year as a 3D city, 45 degree view" width="100%"/>
 </picture>
-
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-full-top-dark.webp"/>
+  <img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-full-top-light.webp" alt="Contributions over the year as a 3D city, top view" width="100%"/>
+</picture>
 <p align="center">
-<a href="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/master/assets/city-light.svg"><img src="https://img.shields.io/badge/Full%20year-45%C2%B0-3d5bd9?style=flat-square&labelColor=555" alt="Full year — 45 degree city"/></a>
-<a href="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/master/assets/city-3m-light.svg"><img src="https://img.shields.io/badge/Last%203%20months-45%C2%B0-1d6f78?style=flat-square&labelColor=555" alt="Last 3 months — 45 degree city"/></a>
-<a href="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/master/assets/city-top-light.svg"><img src="https://img.shields.io/badge/Full%20year-top%20view-0e7b3b?style=flat-square&labelColor=555" alt="Full year — top view"/></a>
-<a href="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/master/assets/city-top-3m-light.svg"><img src="https://img.shields.io/badge/Last%203%20months-top%20view-237a94?style=flat-square&labelColor=555" alt="Last 3 months — top view"/></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-3m-iso-dark.webp"/>
+  <img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-3m-iso-light.webp" alt="Last 3 months as a 3D city, 45 degree view" width="49%"/>
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-3m-top-dark.webp"/>
+  <img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-3m-top-light.webp" alt="Last 3 months as a 3D city, top view" width="49%"/>
+</picture>
 </p>
-
-<!-- city:start -->
-3,189 contributions on 86 active days, 2025-12-21 to 2026-12-21 · longest streak 14 days to 2026-10-19 · busiest month October 2026 (1,038)
-<!-- city:end -->

@@ -49,8 +49,7 @@ class TableTest(unittest.TestCase):
 
     def test_readme_is_in_sync_with_the_data(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        city = json.loads((ROOT / "assets" / "city-stats.json").read_text(encoding="utf-8"))
-        self.assertEqual(readme, gen.render_readme(readme, self.data, city))
+        self.assertEqual(readme, gen.render_readme(readme, self.data))
         self.assertNotIn("header.svg", readme)
         self.assertNotIn("**Now:**", readme)
 
@@ -105,19 +104,14 @@ class BadgeTest(unittest.TestCase):
         self.assertIn("badge/A-000000", gen.render_badges(links))
 
 
-class CityCaptionTest(unittest.TestCase):
-    """The one line under the city image restates what the drawing encodes (M5.2)."""
+class CityImagesTest(unittest.TestCase):
+    """The city is shown as images only, with no stats line under it."""
 
-    CITY = {"caption": "3,573 contributions on 82 active days, 2025-11-23 to 2026-11-24"}
-
-    def test_the_caption_is_rendered_under_the_image(self):
-        readme = "# x\n<!-- city:start -->\n<!-- city:end -->\n"
-        self.assertIn(self.CITY["caption"], gen.replace_block(readme, "city", gen.render_city(self.CITY)))
-
-    def test_a_caption_drift_is_caught(self):
+    def test_no_stats_caption_block(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        stale = dict(self.CITY, caption=self.CITY["caption"].replace("3,573", "3,574"))
-        self.assertNotEqual(readme, gen.replace_block(readme, "city", gen.render_city(stale)))
+        self.assertNotIn("<!-- city:start -->", readme)
+        self.assertNotIn("longest streak", readme)
+        self.assertNotIn("city", gen.BLOCKS)
 
 
 if __name__ == "__main__":

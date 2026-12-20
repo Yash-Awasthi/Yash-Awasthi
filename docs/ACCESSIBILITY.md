@@ -8,23 +8,21 @@ distinction matters: an untested claim of accessibility is just a hope.
 
 | What | How it was verified | Where the check lives |
 |:--|:--|:--|
-| The city has a name and a description | `<title id="ct">` and `<desc id="cd">` are present, state the year, the total and the date range, and `aria-labelledby="ct cd"` points at them | `scripts/check_page.py` → `check_accessible_names()` |
-| The description carries the same facts as the visible caption | the caption total must appear in the SVG title, otherwise the check fails | `check_city_encoder()` |
-| The drawing says what its geometry means | a legend line inside both SVGs: a tower is one day, its height the contributions of that day, a river a run of quiet weeks | `check_city_encoder()` |
+| Every city image has a text alternative | each still's `alt` names the range and the view; an `<img>` without `alt` fails the check | `scripts/check_page.py` → `check_images_and_links()` |
+| Both themes are covered | all four views exist in light and dark, so neither scheme shows a mismatched image | `check_city_stills()` |
 | Badge text stays readable | white on every badge colour is at least 4.5:1 (measured: 5.68, 5.84, 5.36, 4.90) | `check_badge_contrast()` |
 | The six green levels survive colour-blindness | simulated deuteranopia, adjacent CIELAB ΔE ≥ 14.7, whole ramp 67–78 | `tests/test_city.py` → `ColourBlindTest` |
-| `@media (prefers-reduced-motion: reduce)` stops the entrance rise/fade and makes the buildings visible; ambient motion (water, traffic, trees, lifts) stays on | `tests/test_city.py` → `LegendTest`, `LayoutAndSceneTest` |
+| Nothing on the page moves | the city images are still WebP renders, so there is no motion to reduce | `city3d/render.py` |
 | The page does not scroll sideways on a phone | 360 px viewport: `scrollWidth == innerWidth`, table 278 px inside a 278 px wrapper | measured with Chromium, recorded in `plan.md` (M5.1.4) |
 | No placeholder content, no empty links | `check_no_placeholders()` | `scripts/check_page.py` |
 
 ## Not verified
 
 - **No screen-reader testing on real devices.** No VoiceOver, TalkBack, NVDA or JAWS
-  session has been run against GitHub's rendering of this page. The SVG's accessible
-  name is checked in the file, not in a screen reader's output.
+  session has been run against GitHub's rendering of this page. The images' alt text
+  is checked in the README, not in a screen reader's output.
 - **One browser engine.** Everything measured above was measured in Chromium. Firefox
-  and Safari render GitHub's README identically in principle, but `prefers-reduced-motion`
-  behaviour inside an `<img>`-embedded SVG has not been checked there.
+  and Safari render GitHub's README identically in principle, but this has not been checked there.
 - **No Windows High Contrast / forced-colors testing.** The city's palette would be
   replaced by the system palette, and nobody has looked at it in that mode.
 - **No zoom testing beyond 200 %** or a text-only enlargement pass.

@@ -182,7 +182,7 @@
         {
           "file": "README.md",
           "any": [
-            "A WARP lane for OpenCode on Windows"
+            "WARP lane for OpenCode on Windows"
           ],
           "line": 3
         },
@@ -191,7 +191,7 @@
           "any": [
             "Fail-open is the first rule"
           ],
-          "line": 110
+          "line": 111
         }
       ]
     },

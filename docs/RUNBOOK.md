@@ -6,8 +6,8 @@ have caught it earlier.
 
 ## The nightly city job failed
 
-**Notice:** the "Contrib city" workflow run is red, or `assets/city-*.svg` stop
-changing (their provenance comment still names an old commit).
+**Notice:** the "Contrib city" workflow run is red, or the stills on the `city`
+branch stop changing.
 
 **Diagnose:**
 
@@ -19,15 +19,15 @@ gh run view <run-id> --log-failed
 **Fix:** run it by hand with the same inputs, and read the one-line reason it prints:
 
 ```bash
-GITHUB_USER=Yash-Awasthi GITHUB_TOKEN=$(gh auth token) python3 .github/city.py
+GITHUB_TOKEN=$(gh auth token) uv run --with playwright python city3d/render.py Yash-Awasthi
 ```
 
-The job writes nothing unless both themes render, so a failed run leaves the
+The job pushes nothing unless all eight stills render, so a failed run leaves the
 previous day's images in place — a red run means "stale by one day", not "broken
-page". If the run failed while committing, pull, then re-run.
+page". Re-run the workflow.
 
-**Guard:** `write_assets()` renders both themes before replacing either, and CI
-re-renders from a fixture and compares hashes (`tests/test_city.py`).
+**Guard:** `render.py` stops on any page error or missing WebGL before the push
+step, and `tests/test_city3d.py` covers how new days are appended.
 
 ## The GitHub GraphQL call is rate-limited
 
