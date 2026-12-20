@@ -10,16 +10,14 @@ things you are likely to do, and how to tell you did them right.
 |:--|:--|
 | `projects.json` | every claim, every badge, the stack line, the archive — the single source of the data blocks |
 | `README.md` | prose, headings, the images; the generated blocks between `<!-- kind:start -->` and `<!-- kind:end -->` |
-| `city3d/` | the 3D city: `base_weeks.json` (curated snapshot), `build.py` (page), `render.py` (README stills) |
 | `scripts/gen_readme.py` | renders the data into README; `--check` fails on drift |
 | `scripts/check_claims.py` | every claim names a file and a line that still says it |
 | `scripts/pin_claims.py` | re-derives those line numbers from the code |
 | `scripts/check_page.py` | the budgets: size, length, geometry, legend, contrast, review date, hosts |
 | `scripts/audit_claims.py` | the quarterly table: number, live link, licence, last commit |
-| `scripts/citykit/` | the drawing, split into source, layout, theme, stats, draw, assets, safety |
 | `docs/` | [audit](AUDIT.md), [review](REVIEW.md), [runbook](RUNBOOK.md), [accessibility](ACCESSIBILITY.md), [CI](CI.md), [dependencies](DEPENDENCIES.md), [privacy](PRIVACY.md), [changelog](CHANGELOG.md) |
 
-## The four jobs
+## The jobs
 
 ### Change a claim
 
@@ -41,16 +39,6 @@ things you are likely to do, and how to tell you did them right.
 Move the object from `projects` to `archive` in the same file: it renders inside the
 collapsed "Earlier work (N)" block and stays audited. Do not delete the evidence —
 the archive is checked like the table.
-
-### Refresh the city
-
-```bash
-GITHUB_TOKEN=$(gh auth token) uv run --with playwright --with pillow python city3d/render.py Yash-Awasthi
-```
-
-The nightly workflow does both for you; run it by hand only to check a change or to
-recover from a red run. Re-rendering twice with the same calendar produces the same
-bytes, so a diff means something really changed.
 
 ## How to know it worked
 

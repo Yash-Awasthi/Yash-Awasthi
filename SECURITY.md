@@ -1,8 +1,7 @@
 # Security policy
 
-This repository is a public GitHub profile: a README, a contribution-city
-generator (`city3d/`), its rendered stills on the `city` branch, and the CI that guards
-them. There is no server, no user data and no deployment of its own.
+This repository is a public GitHub profile: a README, the data behind it, and the CI
+that guards them. There is no server, no user data and no deployment of its own.
 
 ## Reporting a problem
 
@@ -13,15 +12,9 @@ Do not open a public issue for a security report.
 
 ## What is in scope
 
-- `.github/city.py` and `scripts/citykit/` — the generator behind it (source,
-  layout, theme, draw, assets). Anything that could make it write outside its
-  output directory, follow a redirect to an unexpected host, or render untrusted
-  strings into the SVG.
 - `.github/workflows/*.yml` — anything that could run untrusted code with
-  `contents: write`, or push to `master` without the checks passing.
+  write access, or change `master` without the checks passing.
 - `scripts/*.py` — the CI checks themselves; a check that silently passes is a bug.
-- The published assets — an SVG that embeds a script, an external `href` or an
-  `<image>` reference.
 
 ## What is out of scope
 
@@ -44,15 +37,11 @@ would like to be named in the commit message and in this file's history.
 
 ## Supported versions
 
-Only `master` is supported; the profile and its assets are regenerated from it
-daily by `.github/workflows/contrib-city.yml`.
+Only `master` is supported.
 
 ## Good practice already in place
 
 - Every GitHub Action is pinned to a commit SHA with a version comment.
-- Workflows default to `permissions: contents: read`; only the asset job asks for
-  `contents: write`, and it refuses to push if the branch moved.
-- Generated SVGs are asserted inert (no `<script>`, no `<foreignObject>`, no
-  external `href`) by `scripts/check_page.py`.
+- Workflows default to `permissions: contents: read`.
 - No personal data beyond the public email, city and employers; enforced by
   `scripts/check_privacy.py` and described in `docs/PRIVACY.md`.

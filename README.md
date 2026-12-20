@@ -53,18 +53,3 @@ B.Tech CSE at **NIT Raipur** (CGPA 9.31). I build software that keeps working wh
 ## Certifications
 
 Oracle Agentic AI Foundations Associate · Redis Associate Software Operator · Hedera Certified Foundation
-
-## Progress
-
-<details name="city" open><summary>Full year · 3D</summary>
-<details name="city-1" open><summary>Day</summary><img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-full-iso-light.webp" alt="Contributions over the last year as a 3D city, by day" width="100%"/></details><details name="city-1"><summary>Night</summary><img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-full-iso-dark.webp" alt="Contributions over the last year as a 3D city, at night" width="100%"/></details>
-</details>
-<details name="city"><summary>Full year · Top view</summary>
-<details name="city-2" open><summary>Day</summary><img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-full-top-light.webp" alt="Contributions over the last year as a 3D city seen from above, by day" width="100%"/></details><details name="city-2"><summary>Night</summary><img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-full-top-dark.webp" alt="Contributions over the last year as a 3D city seen from above, at night" width="100%"/></details>
-</details>
-<details name="city"><summary>Last 3 months · 3D</summary>
-<details name="city-3" open><summary>Day</summary><img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-3m-iso-light.webp" alt="Contributions over the last 3 months as a 3D city, by day" width="100%"/></details><details name="city-3"><summary>Night</summary><img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-3m-iso-dark.webp" alt="Contributions over the last 3 months as a 3D city, at night" width="100%"/></details>
-</details>
-<details name="city"><summary>Last 3 months · Top view</summary>
-<details name="city-4" open><summary>Day</summary><img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-3m-top-light.webp" alt="Contributions over the last 3 months as a 3D city seen from above, by day" width="100%"/></details><details name="city-4"><summary>Night</summary><img src="https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/city-3m-top-dark.webp" alt="Contributions over the last 3 months as a 3D city seen from above, at night" width="100%"/></details>
-</details>

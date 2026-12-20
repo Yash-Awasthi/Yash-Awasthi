@@ -1,5 +1,3 @@
 __pycache__/
 *.pyc
 .tmp-shots/
-city3d/interactive.html
-city3d/out/

@@ -4,47 +4,6 @@ What to do when something breaks. Every entry starts with how you notice it, the
 the command that tells you what is wrong, then the fix, then the guard that should
 have caught it earlier.
 
-## The nightly city job failed
-
-**Notice:** the "Contrib city" workflow run is red, or the stills on the `city`
-branch stop changing.
-
-**Diagnose:**
-
-```bash
-gh run list --workflow=contrib-city.yml --limit 5
-gh run view <run-id> --log-failed
-```
-
-**Fix:** run it by hand with the same inputs, and read the one-line reason it prints:
-
-```bash
-GITHUB_TOKEN=$(gh auth token) uv run --with playwright --with pillow python city3d/render.py Yash-Awasthi
-```
-
-The job pushes nothing unless all eight stills render, so a failed run leaves the
-previous day's images in place — a red run means "stale by one day", not "broken
-page". Re-run the workflow.
-
-**Guard:** `render.py` stops on any page error or missing WebGL before the push
-step, and `tests/test_city3d.py` covers how new days are appended.
-
-## The GitHub GraphQL call is rate-limited
-
-**Notice:** the job prints `city.py: GraphQL HTTP 403 … (assets left untouched)` or
-`GraphQL HTTP 429`.
-
-**Diagnose:** the token is scoped to one GraphQL point per day of the calendar, so a
-limit is almost always a shared or misconfigured token rather than volume.
-
-**Fix:** confirm the token still exists and belongs to the account, then re-run the
-workflow; the daily job needs exactly one request. A fine-grained token needs
-*read* access to the account's contributions, and the account must be the repository
-owner (the calendar is the owner's), otherwise the numbers belong to someone else.
-
-**Guard:** a non-200 or a payload without the expected keys raises `FetchError`, and
-the CLI exits 1 with the reason instead of rendering a zero-contribution city.
-
 ## An external image host is down
 
 **Notice:** the weekly `links` job fails, or a badge or skill icon renders as a
@@ -61,8 +20,8 @@ It names the URL and the status it got.
 **Fix:** three cases.
 
 - **Transient (5xx, timeout):** re-run the job. Nothing else to do.
-- **The host is gone:** replace the asset in this repository (`assets/`) and point
-  README at the raw URL, then delete the host from `docs/DEPENDENCIES.md`.
+- **The host is gone:** commit the asset to this repository and point
+  README at it, then delete the host from `docs/DEPENDENCIES.md`.
 - **The host blocks the runner:** if it answers for you but not for CI, the check is
   wrong, not the page — pin the URL's expected behaviour in `scripts/check_links.py`
   with a comment saying why.

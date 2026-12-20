@@ -9,7 +9,6 @@ does.
 
 | Host | Serves | If it is down | Mitigation in the README |
 |---|---|---|---|
-| `raw.githubusercontent.com` | `city-*.webp` on the `city` branch (8 URLs) | The contribution city is missing | All are rendered here by `city3d/render.py` and force-pushed to the `city` branch by `contrib-city.yml`; re-run the workflow. The numbers also exist in the GitHub contribution graph. |
 | `img.shields.io` | 4 badges (Portfolio, LinkedIn, Resume, Email) | The four links lose their coloured badges, so nothing clickable remains in their place | Each badge's `alt` names its destination (m1.2.1); the destinations are plain URLs that also appear in the resume and here in git history. |
 | `skillicons.dev` | The 14-icon stack strip (1 URL) | Icons vanish, leaving a gap | The stack is written out as text in the same section (`**Stack:** TypeScript · … · Three.js`), and the strip is decorative (`alt=""`). |
 
@@ -33,7 +32,7 @@ does.
    silently restyle the page.
 4. A host whose terms forbid hotlinking gets replaced, not documented.
 5. The old hand-written gradient banner was removed in 2.0.0; the README starts with
-   the name, tagline and badges, and the contribution city is the only illustrated asset.
+   the name, tagline and badges.
 
 ## Pinned parameters
 

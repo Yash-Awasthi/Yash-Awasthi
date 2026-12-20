@@ -104,8 +104,8 @@ class BadgeTest(unittest.TestCase):
         self.assertIn("badge/A-000000", gen.render_badges(links))
 
 
-class CityImagesTest(unittest.TestCase):
-    """The city is shown as images only, with no stats line under it."""
+class NoStatsTest(unittest.TestCase):
+    """The README carries no contribution stats line."""
 
     def test_no_stats_caption_block(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

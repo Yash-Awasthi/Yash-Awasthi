@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline guards on the page a reader sees: README shape, images, city stills, themes.
+"""Offline guards on the page a reader sees: README shape, images, themes.
 
 No network, no dependencies. Exit 1 with one FAIL line per problem.
 
@@ -14,18 +14,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
-# The stills live on their own branch, force-pushed by contrib-city.yml, so master keeps no image history.
-CITY_BASE = "https://raw.githubusercontent.com/Yash-Awasthi/Yash-Awasthi/city/"
-CITY_STILLS = [f"city-{r}-{v}-{t}.webp" for r in ("full", "3m") for v in ("iso", "top") for t in ("light", "dark")]
-
-
-def check_city_stills(text=None) -> list[str]:
-    """All four views appear in both themes, from the city branch."""
-    text = README.read_text(encoding="utf-8") if text is None else text
-    problems = [f"README.md does not show {name}" for name in CITY_STILLS if CITY_BASE + name not in text]
-    if not problems:
-        print(f"ok   city  {len(CITY_STILLS)} stills, 4 views x 2 themes")
-    return problems
 
 
 # §12 of plan.md: 40–60 lines at W1, 60–90 at W2. The collapsed archive (M4.2.2)
@@ -146,8 +134,7 @@ def check_hosts_documented() -> list[str]:
 
 
 def main() -> int:
-    problems = (check_readme_lines() + check_images_and_links() + check_city_stills()
-                + check_no_placeholders() + check_badge_contrast() + check_review_freshness()
+    problems = (check_readme_lines() + check_images_and_links()                + check_no_placeholders() + check_badge_contrast() + check_review_freshness()
                 + check_hosts_documented())
     for p in problems:
         print(f"FAIL {p}")
