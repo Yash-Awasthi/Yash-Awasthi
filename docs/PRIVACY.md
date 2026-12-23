@@ -16,7 +16,8 @@ rules the page is held to; `scripts/check_privacy.py` enforces the mechanical on
 
 ## Never
 
-1. **Phone numbers** — no phone number in the README, the assets, or the PDF. A
+1. **Phone numbers** — no phone number in the README, the assets, or the resume
+   page. The resume PDF may carry the owner's one approved number. A
    profile is scraped; a phone number there is a permanent spam target.
 2. **Home address or locality below city level** — city-level is fine, a street
    or a pin code is not.
@@ -35,7 +36,7 @@ rules the page is held to; `scripts/check_privacy.py` enforces the mechanical on
 
 - `scripts/check_privacy.py` scans `README.md` and the committed assets for
   phone-number shapes, street addresses, and key/token shapes, and fails the
-  `check` workflow. It also checks the published resume PDF for the same.
+  `check` workflow. It also checks the published resume (web page and PDF) for the same.
 - `scripts/check_page.py` keeps every image's `alt` and every link's destination
   explicit, so nothing is smuggled in as an opaque badge URL.
 - A change that adds personal data must also change this file in the same
