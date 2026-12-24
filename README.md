@@ -28,7 +28,7 @@ B.Tech CSE at **NIT Raipur** (CGPA 9.31). I build software that keeps working wh
 | [**PocketDesk**](https://github.com/Yash-Awasthi/PocketDesk) | Drive Claude Code and other CLI agents on your PC from your phone; 60 fps desktop over pinned TLS. |
 | [**KeyRouter**](https://github.com/Yash-Awasthi/KeyRouter) | Cloudflare Worker that wraps an OpenAI- or Anthropic-style provider key in disposable `sk-gw-` gateway keys that expire on their own; streaming included, free plan. |
 | [**Warp Lane**](https://github.com/Yash-Awasthi/WarpLane) | Fail-open Cloudflare WARP lane for OpenCode on Windows: a loopback proxy scoped to OpenCode's process tree, with a reaper that cleans up after a crash. |
-| [**PokéIO**](https://github.com/Yash-Awasthi/Poke.io) | Slither.io-style Pokémon battle arena in the browser; one simulation runs offline and on a LAN server that holds up to 30 players. |
+| [**PokéIO**](https://github.com/Yash-Awasthi/Poke.io) | Slither.io-style Pokémon battle arena in the browser; one simulation runs offline and on a LAN server. |
 | [**Sign Setu**](https://github.com/Yash-Awasthi/sign-setu) | Offline Android aid for police talking to a deaf or non-verbal person: a 3D character signs, typed text is played in Indian Sign Language order, and signed answers are read on the phone. |
 | [**Ping**](https://github.com/Yash-Awasthi/Ping) | Offline Android contact swap by holding the same hand gesture; the gesture is the PAKE password on P-256, cards sealed with AES-256-GCM over BLE. |
 | [**AdapFit**](https://github.com/Yash-Awasthi/AdapFit) | FastAPI + React Native recovery engine: train, reduce, recover or rest, from each user's own baseline. |

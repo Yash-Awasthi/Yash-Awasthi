@@ -198,7 +198,7 @@
     {
       "name": "PokéIO",
       "repo": "https://github.com/Yash-Awasthi/Poke.io",
-      "claim": "Slither.io-style Pokémon battle arena in the browser; one simulation runs offline and on a LAN server that holds up to 30 players.",
+      "claim": "Slither.io-style Pokémon battle arena in the browser; one simulation runs offline and on a LAN server.",
       "claim_source": [
         {
           "file": "README.md",
@@ -206,13 +206,6 @@
             "slither.io-style"
           ],
           "line": 3
-        },
-        {
-          "file": "README.md",
-          "any": [
-            "up to 30 players"
-          ],
-          "line": 39
         }
       ]
     },
