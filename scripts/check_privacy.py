@@ -12,6 +12,7 @@ The PDF needs no dependency: text inside it is found by decompressing its
 FlateDecode streams and reading the text operators, which is enough to notice a
 phone number or a street address.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -35,9 +36,9 @@ RESUME = (
 PDF_PHONE_SHA256 = "6a14fb62fe1526c80e66e5f16f56c212308eb47974c7e5c2cd53dc9022175118"
 
 PHONE = [
-    re.compile(r"\+91[\s\-()]?\d{5}[\s\-]?\d{5}"),          # +91 XXXXX XXXXX
-    re.compile(r"(?<![0-9.])\b[6-9]\d{4}[\s\-]\d{5}\b"),    # Indian mobile, split
-    re.compile(r"(?<![0-9.])\b[6-9]\d{9}\b"),               # Indian mobile, unspaced
+    re.compile(r"\+91[\s\-()]?\d{5}[\s\-]?\d{5}"),  # +91 XXXXX XXXXX
+    re.compile(r"(?<![0-9.])\b[6-9]\d{4}[\s\-]\d{5}\b"),  # Indian mobile, split
+    re.compile(r"(?<![0-9.])\b[6-9]\d{9}\b"),  # Indian mobile, unspaced
 ]
 ADDRESS = re.compile(
     # "Warp Lane" is a project name, not a street
@@ -118,7 +119,11 @@ def scan_resume(name: str, data: bytes) -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--resume", action="store_true", help="also fetch and scan the published resume page and PDF")
+    ap.add_argument(
+        "--resume",
+        action="store_true",
+        help="also fetch and scan the published resume page and PDF",
+    )
     args = ap.parse_args()
 
     problems = scan("README.md", README.read_text(encoding="utf-8"))
@@ -136,7 +141,9 @@ def main() -> int:
                 continue
             text = resume_text(data)
             if len(text) < 200:
-                problems.append(f"{name}: extracted only {len(text)} characters of text; read it by hand")
+                problems.append(
+                    f"{name}: extracted only {len(text)} characters of text; read it by hand"
+                )
             problems += scan_resume(name, data)
             print(f"ok   {name} {len(data):,} B, {len(text):,} chars of text scanned")
 

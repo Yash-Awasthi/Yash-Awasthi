@@ -13,6 +13,7 @@ one is not reusable by anyone who finds it.
 Reads the GitHub REST API (one request per project); set GITHUB_TOKEN to lift the
 60-requests-an-hour anonymous limit.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -35,20 +36,31 @@ def api(url: str) -> dict | None:
     if token:
         headers["Authorization"] = f"Bearer {token}"
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as r:  # noqa: S310
+        with urllib.request.urlopen(
+            urllib.request.Request(url, headers=headers), timeout=20
+        ) as r:  # noqa: S310
             return json.load(r)
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError):
+    except (
+        urllib.error.URLError,
+        urllib.error.HTTPError,
+        TimeoutError,
+        json.JSONDecodeError,
+    ):
         return None
 
 
 def head_status(url: str, budget: float = 15.0) -> str:
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, method="GET",
-                                  headers={"User-Agent": "profile-claim-audit"}), timeout=budget) as r:  # noqa: S310
+        with urllib.request.urlopen(
+            urllib.request.Request(
+                url, method="GET", headers={"User-Agent": "profile-claim-audit"}
+            ),
+            timeout=budget,
+        ) as r:  # noqa: S310
             return str(r.status)
     except urllib.error.HTTPError as e:
         return str(e.code)
-    except (urllib.error.URLError, TimeoutError):
+    except urllib.error.URLError, TimeoutError:
         return "no answer"
 
 
@@ -64,18 +76,29 @@ def audit(data: dict, check_links: bool) -> tuple[list[str], list[str], list[dic
         owner, name = p["repo"].rstrip("/").rsplit("/", 2)[-2:]
         repo = api(f"https://api.github.com/repos/{owner}/{name}")
         if repo is None:
-            failures.append(f"{p['name']}: the GitHub API could not describe {owner}/{name}")
+            failures.append(
+                f"{p['name']}: the GitHub API could not describe {owner}/{name}"
+            )
             continue
         pushed = repo.get("pushed_at")
         days = age_days(pushed, today) if pushed else None
         licence = (repo.get("license") or {}).get("spdx_id") or "none"
         live = p.get("live") or ""
-        row = {"name": p["name"], "claim": p.get("claim", ""), "pushed": pushed[:10] if pushed else "?",
-               "age": days, "licence": licence, "live": live, "status": head_status(live) if live and check_links else ""}
+        row = {
+            "name": p["name"],
+            "claim": p.get("claim", ""),
+            "pushed": pushed[:10] if pushed else "?",
+            "age": days,
+            "licence": licence,
+            "live": live,
+            "status": head_status(live) if live and check_links else "",
+        }
         rows.append(row)
         if not live and days is not None and days > STALE_DAYS:
-            failures.append(f"{p['name']}: last push {row['pushed']} ({days} days), no live demo — "
-                            f"archive it with the date or drop it")
+            failures.append(
+                f"{p['name']}: last push {row['pushed']} ({days} days), no live demo — "
+                f"archive it with the date or drop it"
+            )
         if licence == "none":
             notes.append(f"{p['name']}: no licence, so nobody else may reuse the code")
         if row["status"] and row["status"] != "200":
@@ -86,7 +109,11 @@ def audit(data: dict, check_links: bool) -> tuple[list[str], list[str], list[dic
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--links", action="store_true", help="also fetch every live URL")
-    ap.add_argument("--fail-on-stale", action="store_true", help="exit 1 when a project is stale and undemoed")
+    ap.add_argument(
+        "--fail-on-stale",
+        action="store_true",
+        help="exit 1 when a project is stale and undemoed",
+    )
     args = ap.parse_args()
 
     data = json.loads(PROJECTS.read_text(encoding="utf-8"))
@@ -97,7 +124,9 @@ def main() -> int:
         live = r["live"] or "-"
         if r["status"]:
             live = f"{live} ({r['status']})"
-        print(f"{r['name'].ljust(width)}  {r['pushed']}  {str(r['age']).rjust(3)}  {r['licence']:<11}  {live}")
+        print(
+            f"{r['name'].ljust(width)}  {r['pushed']}  {str(r['age']).rjust(3)}  {r['licence']:<11}  {live}"
+        )
     for note in notes:
         print(f"note {note}")
     for failure in failures:

@@ -9,6 +9,7 @@ half). It runs on the weekly schedule, not on every push.
 Hosts that refuse non-browser clients (LinkedIn answers `999`) are reported as
 `blocked` and do not fail the run; every other non-2xx/3xx does.
 """
+
 from __future__ import annotations
 
 import sys

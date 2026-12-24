@@ -5,6 +5,7 @@ No network, no dependencies. Exit 1 with one FAIL line per problem.
 
     python3 scripts/check_page.py
 """
+
 from __future__ import annotations
 
 import json
@@ -53,17 +54,26 @@ def check_images_and_links() -> list[str]:
     return problems
 
 
-PLACEHOLDERS = ("coming soon", "todo", "tbd", "lorem ipsum", "placeholder", "example.com",
-                "your-name", "yourname")
+PLACEHOLDERS = (
+    "coming soon",
+    "todo",
+    "tbd",
+    "lorem ipsum",
+    "placeholder",
+    "example.com",
+    "your-name",
+    "yourname",
+)
 
 
 def contrast_on_white(hex_colour: str) -> float:
     """WCAG 2.1 relative contrast of white text on `hex_colour`."""
+
     def channel(c: int) -> float:
         c = c / 255
         return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
 
-    r, g, b = (channel(int(hex_colour[i:i + 2], 16)) for i in (1, 3, 5))
+    r, g, b = (channel(int(hex_colour[i : i + 2], 16)) for i in (1, 3, 5))
     luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
     return (1.05) / (luminance + 0.05)
 
@@ -79,8 +89,10 @@ def check_badge_contrast() -> list[str]:
         ratio = contrast_on_white("#" + link["color"])
         seen.append(f"{link['label']} {ratio:.2f}:1")
         if ratio < BADGE_MIN_CONTRAST:
-            problems.append(f"badge {link['label']} #{link['color']} is {ratio:.2f}:1 on white text, "
-                            f"under {BADGE_MIN_CONTRAST}:1")
+            problems.append(
+                f"badge {link['label']} #{link['color']} is {ratio:.2f}:1 on white text, "
+                f"under {BADGE_MIN_CONTRAST}:1"
+            )
     if not problems:
         print(f"ok   a11y  {len(seen)} badge colours, contrast {' / '.join(seen)}")
     return problems
@@ -89,8 +101,15 @@ def check_badge_contrast() -> list[str]:
 def check_no_placeholders() -> list[str]:
     """Sections exist because the content does, never to fill a gap (M4.1.2)."""
     text = README.read_text(encoding="utf-8").lower()
-    problems = [f"README.md contains the placeholder {word!r}" for word in PLACEHOLDERS if word in text]
-    problems += [f"README.md links to a bare {m!r}" for m in re.findall(r"\]\((\#[^)]*|)\)", text)]
+    problems = [
+        f"README.md contains the placeholder {word!r}"
+        for word in PLACEHOLDERS
+        if word in text
+    ]
+    problems += [
+        f"README.md links to a bare {m!r}"
+        for m in re.findall(r"\]\((\#[^)]*|)\)", text)
+    ]
     if not problems:
         print("ok   text  no placeholders, no empty link targets")
     return problems
@@ -107,11 +126,15 @@ def check_review_freshness(today=None) -> list[str]:
     text = REVIEW.read_text(encoding="utf-8")
     dates = re.findall(r"^\| (\d{4}-\d{2}-\d{2}) \|", text, re.MULTILINE)
     if not dates:
-        return ["docs/REVIEW.md records no review date (expected a | YYYY-MM-DD | row in Passes)"]
+        return [
+            "docs/REVIEW.md records no review date (expected a | YYYY-MM-DD | row in Passes)"
+        ]
     last = max(date.fromisoformat(d) for d in dates)
     age = ((today or date.today()) - last).days
     if age > REVIEW_MAX_DAYS:
-        return [f"the last review was {age} days ago ({last}); docs/REVIEW.md allows {REVIEW_MAX_DAYS}"]
+        return [
+            f"the last review was {age} days ago ({last}); docs/REVIEW.md allows {REVIEW_MAX_DAYS}"
+        ]
     print(f"ok   review  last pass {last} ({age} day(s) ago, budget {REVIEW_MAX_DAYS})")
     return []
 
@@ -126,16 +149,25 @@ def check_hosts_documented() -> list[str]:
     urls += re.findall(r"\]\((https?://[^)]+)\)", text)
     documented = (ROOT / "docs" / "DEPENDENCIES.md").read_text(encoding="utf-8")
     hosts = sorted({urlparse(u).netloc for u in urls})
-    problems = [f"{h} is used by README.md but not listed in docs/DEPENDENCIES.md"
-                for h in hosts if h not in documented]
+    problems = [
+        f"{h} is used by README.md but not listed in docs/DEPENDENCIES.md"
+        for h in hosts
+        if h not in documented
+    ]
     if not problems:
         print(f"ok   hosts {len(hosts)} hosts, {len(urls)} URLs, all documented")
     return problems
 
 
 def main() -> int:
-    problems = (check_readme_lines() + check_images_and_links()                + check_no_placeholders() + check_badge_contrast() + check_review_freshness()
-                + check_hosts_documented())
+    problems = (
+        check_readme_lines()
+        + check_images_and_links()
+        + check_no_placeholders()
+        + check_badge_contrast()
+        + check_review_freshness()
+        + check_hosts_documented()
+    )
     for p in problems:
         print(f"FAIL {p}")
     print(f"{len(problems)} problem(s)")

@@ -12,6 +12,7 @@ hand-written:
     <!-- badges:start --> … <!-- badges:end -->
     <!-- projects:start --> … <!-- projects:end -->
 """
+
 from __future__ import annotations
 
 import argparse
@@ -41,15 +42,17 @@ def render_table(projects: list[dict]) -> str:
         if p.get("live"):
             # A sleeping free tier is visible to the reader, not a surprise click.
             label = "Live (cold start)" if p.get("cold_start") else "Live"
-            cell += f' [{label}]({p["live"]})'
-        lines.append(f'| [**{p["name"]}**]({p["repo"]}) | {cell} |')
+            cell += f" [{label}]({p['live']})"
+        lines.append(f"| [**{p['name']}**]({p['repo']}) | {cell} |")
     return "\n".join(lines)
 
 
 def badge(link: dict) -> str:
-    url = (f'https://img.shields.io/badge/{link["label"]}-{link["color"]}'
-           f'?style=flat-square&logo={link["logo"]}&logoColor=white&labelColor=555')
-    return f'[![{link["alt"]}]({url})]({link["url"]})'
+    url = (
+        f"https://img.shields.io/badge/{link['label']}-{link['color']}"
+        f"?style=flat-square&logo={link['logo']}&logoColor=white&labelColor=555"
+    )
+    return f"[![{link['alt']}]({url})]({link['url']})"
 
 
 def render_badges(links: list[dict]) -> str:
@@ -64,7 +67,7 @@ def render_archive(archive: list[dict]) -> str:
     """Older work stays one click away, so the main table can stay short."""
     if not archive:
         return ""
-    rows = [f'| [**{a["name"]}**]({a["repo"]}) | {a["claim"]} |' for a in archive]
+    rows = [f"| [**{a['name']}**]({a['repo']}) | {a['claim']} |" for a in archive]
     body = "\n".join(["| Project | What it did |", "|:--|:--|"] + rows)
     return (
         "<details>\n"
@@ -84,8 +87,10 @@ def replace_block(readme: str, kind: str, body: str) -> str:
     start = readme.find(start_marker)
     end = readme.find(end_marker)
     if start < 0 or end < 0 or end < start:
-        raise SystemExit(f"README.md has no {start_marker} … {end_marker} block; add the markers once, by hand")
-    return readme[:start] + render_block(kind, body) + readme[end + len(end_marker):]
+        raise SystemExit(
+            f"README.md has no {start_marker} … {end_marker} block; add the markers once, by hand"
+        )
+    return readme[:start] + render_block(kind, body) + readme[end + len(end_marker) :]
 
 
 def render_readme(readme: str, data: dict) -> str:
@@ -98,8 +103,14 @@ def render_readme(readme: str, data: dict) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     group = ap.add_mutually_exclusive_group(required=True)
-    group.add_argument("--write", action="store_true", help="rewrite the generated blocks in README.md")
-    group.add_argument("--check", action="store_true", help="exit 1 when README.md differs from the data")
+    group.add_argument(
+        "--write", action="store_true", help="rewrite the generated blocks in README.md"
+    )
+    group.add_argument(
+        "--check",
+        action="store_true",
+        help="exit 1 when README.md differs from the data",
+    )
     args = ap.parse_args()
 
     data = load()
@@ -108,14 +119,20 @@ def main() -> int:
 
     if args.check:
         if readme != expected:
-            print("FAIL README.md is not what projects.json renders; run python3 scripts/gen_readme.py --write")
+            print(
+                "FAIL README.md is not what projects.json renders; run python3 scripts/gen_readme.py --write"
+            )
             return 1
-        print(f"ok   data {len(data['profile']['links'])} badges, {len(data['projects'])} projects, "
-              f"{len(data.get('archive', []))} archived, {len(data['stack'])} stack items, README.md matches")
+        print(
+            f"ok   data {len(data['profile']['links'])} badges, {len(data['projects'])} projects, "
+            f"{len(data.get('archive', []))} archived, {len(data['stack'])} stack items, README.md matches"
+        )
         return 0
 
     README.write_text(expected, encoding="utf-8", newline="\n")
-    print(f"wrote {len(data['profile']['links'])} badges and {len(data['projects'])} projects into README.md")
+    print(
+        f"wrote {len(data['profile']['links'])} badges and {len(data['projects'])} projects into README.md"
+    )
     return 0
 
 

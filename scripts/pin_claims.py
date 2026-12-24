@@ -11,6 +11,7 @@ and before check_claims.py, which then holds the line:
 Which line is pinned: the first line of the cited file that holds one of the
 claim's own snippets (`any[]`), or the `const NAME` line for a `count` claim.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -49,26 +50,40 @@ def pin(data: dict, write: bool) -> int:
                 continue
             found, _ = line_of(text, c)
             if found is None:
-                problems.append(f"{p['name']}: no line in {c['file']} holds {c.get('any') or c.get('count')!r}")
+                problems.append(
+                    f"{p['name']}: no line in {c['file']} holds {c.get('any') or c.get('count')!r}"
+                )
                 continue
             if write:
                 c["line"] = found
             elif c.get("line") != found:
-                problems.append(f"{p['name']}: {c['file']} line {c.get('line')} is not where the claim lives (now {found})")
+                problems.append(
+                    f"{p['name']}: {c['file']} line {c.get('line')} is not where the claim lives (now {found})"
+                )
             pinned += 1
     if write and not problems:
-        PROJECTS.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        PROJECTS.write_text(
+            json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
     for problem in problems:
         print(f"FAIL {problem}")
-    print(f"{pinned} claim(s) {'pinned' if write else 'verified'}, {len(problems)} problem(s)")
+    print(
+        f"{pinned} claim(s) {'pinned' if write else 'verified'}, {len(problems)} problem(s)"
+    )
     return 1 if problems else 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     group = ap.add_mutually_exclusive_group(required=True)
-    group.add_argument("--write", action="store_true", help="fill in every claim_source line")
-    group.add_argument("--check", action="store_true", help="exit 1 when a pinned line is stale")
+    group.add_argument(
+        "--write", action="store_true", help="fill in every claim_source line"
+    )
+    group.add_argument(
+        "--check", action="store_true", help="exit 1 when a pinned line is stale"
+    )
     args = ap.parse_args()
     return pin(json.loads(PROJECTS.read_text(encoding="utf-8")), args.write)
 

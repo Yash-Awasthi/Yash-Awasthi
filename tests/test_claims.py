@@ -1,4 +1,5 @@
 """Tests for scripts/check_claims.py: the rules that guard every claim in projects.json."""
+
 from __future__ import annotations
 
 import importlib.util
@@ -9,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_claims():
-    spec = importlib.util.spec_from_file_location("check_claims", ROOT / "scripts" / "check_claims.py")
+    spec = importlib.util.spec_from_file_location(
+        "check_claims", ROOT / "scripts" / "check_claims.py"
+    )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -19,7 +22,9 @@ claims = load_claims()
 
 
 def load_pin():
-    spec = importlib.util.spec_from_file_location("pin_claims", ROOT / "scripts" / "pin_claims.py")
+    spec = importlib.util.spec_from_file_location(
+        "pin_claims", ROOT / "scripts" / "pin_claims.py"
+    )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -35,7 +40,9 @@ class BudgetTest(unittest.TestCase):
     def test_the_shipped_data_only_exempts_documented_cold_starts(self):
         for p in claims.load()["projects"]:
             if p.get("cold_start"):
-                self.assertTrue(p.get("cold_start_note"), f"{p['name']} has no cold_start_note")
+                self.assertTrue(
+                    p.get("cold_start_note"), f"{p['name']} has no cold_start_note"
+                )
 
 
 class SourceTest(unittest.TestCase):
@@ -44,14 +51,32 @@ class SourceTest(unittest.TestCase):
         self.assertTrue(claims.check_source({"name": "X", "claim_source": []}))
 
     def test_a_source_entry_needs_a_file_and_something_to_look_for(self):
-        self.assertTrue(claims.check_source({"name": "X", "claim_source": [{"any": ["y"], "line": 1}]}))
-        self.assertTrue(claims.check_source({"name": "X", "claim_source": [{"file": "README.md", "line": 1}]}))
-        self.assertEqual(claims.check_source(
-            {"name": "X", "claim_source": [{"file": "README.md", "any": ["y"], "line": 1}]}), [])
+        self.assertTrue(
+            claims.check_source(
+                {"name": "X", "claim_source": [{"any": ["y"], "line": 1}]}
+            )
+        )
+        self.assertTrue(
+            claims.check_source(
+                {"name": "X", "claim_source": [{"file": "README.md", "line": 1}]}
+            )
+        )
+        self.assertEqual(
+            claims.check_source(
+                {
+                    "name": "X",
+                    "claim_source": [{"file": "README.md", "any": ["y"], "line": 1}],
+                }
+            ),
+            [],
+        )
 
     def test_a_source_entry_without_a_pinned_line_fails(self):
-        self.assertTrue(claims.check_source(
-            {"name": "X", "claim_source": [{"file": "README.md", "any": ["y"]}]}))
+        self.assertTrue(
+            claims.check_source(
+                {"name": "X", "claim_source": [{"file": "README.md", "any": ["y"]}]}
+            )
+        )
 
     def test_every_shipped_project_is_sourced(self):
         data = claims.load()
@@ -63,7 +88,7 @@ class SourceTest(unittest.TestCase):
 class LineTest(unittest.TestCase):
     """A claim that names a line cannot drift inside the file it cites (M5.3.1)."""
 
-    TEXT = ("# title\nthe gateway mints sk-gw- keys\nthe vendor is Anthropic\n")
+    TEXT = "# title\nthe gateway mints sk-gw- keys\nthe vendor is Anthropic\n"
 
     def test_the_pinned_line_holds_the_snippet(self):
         self.assertTrue(claims.line_holds(self.TEXT, {"line": 2, "any": ["sk-gw-"]}))
@@ -73,8 +98,10 @@ class LineTest(unittest.TestCase):
         self.assertFalse(claims.line_holds(self.TEXT, {"line": 9, "any": ["sk-gw-"]}))
 
     def test_a_count_claim_pins_its_const_declaration(self):
-        text = ("// x\nnconst DRIVER_FACTORIES = {\nn  a: 1,\nn};\nn")
-        self.assertTrue(claims.line_holds(text, {"line": 2, "count": "DRIVER_FACTORIES"}))
+        text = "// x\nnconst DRIVER_FACTORIES = {\nn  a: 1,\nn};\nn"
+        self.assertTrue(
+            claims.line_holds(text, {"line": 2, "count": "DRIVER_FACTORIES"})
+        )
 
     def test_every_shipped_entry_is_pinned(self):
         data = claims.load()

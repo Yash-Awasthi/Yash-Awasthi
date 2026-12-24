@@ -3,6 +3,7 @@
 The guards read files in the repository, so the useful cases are the ones with a
 date or a colour supplied by the test: the same code path CI takes, without a clock.
 """
+
 from __future__ import annotations
 
 import importlib.util
@@ -14,7 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_page():
-    spec = importlib.util.spec_from_file_location("check_page", ROOT / "scripts" / "check_page.py")
+    spec = importlib.util.spec_from_file_location(
+        "check_page", ROOT / "scripts" / "check_page.py"
+    )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

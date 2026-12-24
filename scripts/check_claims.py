@@ -13,6 +13,7 @@ Sibling checkouts are used when present (``../Nexus``, ``../FinScrape``, …);
 otherwise the file is fetched from ``raw.githubusercontent.com`` on the default
 branch, so the check works from a fresh clone in CI.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -44,7 +45,7 @@ def read(target: str, path: str) -> str | None:
     try:
         with urllib.request.urlopen(url, timeout=20) as r:  # noqa: S310 - fixed host
             return r.read().decode("utf-8", errors="replace")
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError):
+    except urllib.error.URLError, urllib.error.HTTPError, TimeoutError:
         return None
 
 
@@ -65,7 +66,10 @@ def line_holds(text: str, c: dict) -> bool:
     if not 1 <= c["line"] <= len(lines):
         return False
     line = lines[c["line"] - 1]
-    return any(tok in line for tok in c.get("any", [])) or f"const {c.get('count')}" in line
+    return (
+        any(tok in line for tok in c.get("any", []))
+        or f"const {c.get('count')}" in line
+    )
 
 
 def check_project(p: dict) -> list[str]:
@@ -82,9 +86,13 @@ def check_project(p: dict) -> list[str]:
             problems.append(f"{name}: cannot read {target}/{c['file']}")
             continue
         if c.get("line") is None:
-            problems.append(f"{name}: {c['file']} has no pinned line; run python3 scripts/pin_claims.py --write")
+            problems.append(
+                f"{name}: {c['file']} has no pinned line; run python3 scripts/pin_claims.py --write"
+            )
         elif not line_holds(text, c):
-            problems.append(f"{name}: {c['file']}:{c['line']} no longer holds the claim")
+            problems.append(
+                f"{name}: {c['file']}:{c['line']} no longer holds the claim"
+            )
         if "count" in c:
             claimed = re.search(r"(\d+) providers", p["claim"])
             actual = count_entries(text, c["count"])
@@ -93,7 +101,9 @@ def check_project(p: dict) -> list[str]:
             elif not claimed:
                 problems.append(f"{name}: claim states no provider count")
             elif int(claimed.group(1)) != actual:
-                problems.append(f"{name}: claim says {claimed.group(1)} providers, {c['file']} has {actual}")
+                problems.append(
+                    f"{name}: claim says {claimed.group(1)} providers, {c['file']} has {actual}"
+                )
             continue
         missing = [s for s in c.get("any", []) if s not in text]
         if missing:
@@ -113,7 +123,11 @@ def head_ok(url: str, budget: float) -> tuple[bool, str, bool]:
             with urllib.request.urlopen(req, timeout=budget) as r:  # noqa: S310 - data URLs
                 elapsed = time.monotonic() - t0
                 slow = elapsed > budget
-                return r.status == 200 and not slow, f"{r.status} in {elapsed:.1f}s", slow
+                return (
+                    r.status == 200 and not slow,
+                    f"{r.status} in {elapsed:.1f}s",
+                    slow,
+                )
         except urllib.error.HTTPError as e:
             return False, str(e.code), False
         except (urllib.error.URLError, TimeoutError) as e:
@@ -121,7 +135,7 @@ def head_ok(url: str, budget: float) -> tuple[bool, str, bool]:
     return False, last, True
 
 
-LIVE_BUDGET = 10.0       # every live URL must answer inside 10 s
+LIVE_BUDGET = 10.0  # every live URL must answer inside 10 s
 COLD_START_BUDGET = 120.0  # a free-tier app that sleeps: measured 45.8 s on Render
 
 
@@ -141,7 +155,9 @@ def check_source(p: dict) -> list[str]:
         if not c.get("file"):
             problems.append(f"{name}: a claim_source entry has no file")
         elif not (c.get("any") or c.get("count")):
-            problems.append(f"{name}: claim_source {c['file']} has neither any[] nor count")
+            problems.append(
+                f"{name}: claim_source {c['file']} has neither any[] nor count"
+            )
         elif not isinstance(c.get("line"), int) or c["line"] < 1:
             problems.append(f"{name}: claim_source {c['file']} pins no line")
     return problems
@@ -160,7 +176,9 @@ def main() -> int:
     for link in data["profile"]["links"]:
         url = link["url"]
         if not url.startswith(("http://", "https://", "mailto:")):
-            problems.append(f"profile link {link['label']}: {url!r} is not a destination")
+            problems.append(
+                f"profile link {link['label']}: {url!r} is not a destination"
+            )
         if not link.get("alt"):
             problems.append(f"profile link {link['label']}: no alt text")
 
@@ -170,14 +188,20 @@ def main() -> int:
                 continue
             budget = budget_for(p)
             ok, detail, _ = head_ok(p["live"], budget)
-            print(f"{'ok  ' if ok else 'FAIL'} live  {p['name']:16} {detail:>14}  {p['live']}")
+            print(
+                f"{'ok  ' if ok else 'FAIL'} live  {p['name']:16} {detail:>14}  {p['live']}"
+            )
             if not ok:
-                problems.append(f"{p['name']}: live URL {p['live']} -> {detail} (budget {budget:.0f}s)")
+                problems.append(
+                    f"{p['name']}: live URL {p['live']} -> {detail} (budget {budget:.0f}s)"
+                )
 
     for p in problems:
         print(f"FAIL {p}")
-    print(f"{len(data['projects'])} projects, {len(data.get('archive', []))} archived, "
-          f"{len(problems)} problem(s)")
+    print(
+        f"{len(data['projects'])} projects, {len(data.get('archive', []))} archived, "
+        f"{len(problems)} problem(s)"
+    )
     return 1 if problems else 0
 
 

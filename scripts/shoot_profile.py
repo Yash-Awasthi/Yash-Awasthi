@@ -9,6 +9,7 @@ Manual, not CI: it needs a Playwright-compatible browser (`patchright` or
 Writes `<out>/<width>-<scheme>.png` for 360, 768 and 1440 px, and prints what sits
 above the 640 px fold at 360 px so the numbers in plan.md come from a measurement.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -46,7 +47,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--url", default="https://github.com/Yash-Awasthi")
     ap.add_argument("--out", default="docs/screenshots/before")
-    ap.add_argument("--engine", default="patchright", choices=("patchright", "playwright"))
+    ap.add_argument(
+        "--engine", default="patchright", choices=("patchright", "playwright")
+    )
     args = ap.parse_args()
 
     out = Path(args.out)
@@ -58,10 +61,13 @@ def main() -> int:
         browser = p.chromium.launch()
         for width, height in VIEWPORTS:
             for scheme in ("light", "dark"):
-                page = browser.new_page(viewport={"width": width, "height": height},
-                                        color_scheme=scheme)
+                page = browser.new_page(
+                    viewport={"width": width, "height": height}, color_scheme=scheme
+                )
                 page.goto(args.url, wait_until="domcontentloaded")
-                page.wait_for_timeout(3500)  # let the images and the contribution graph settle
+                page.wait_for_timeout(
+                    3500
+                )  # let the images and the contribution graph settle
                 page.screenshot(path=str(out / f"{width}-{scheme}.png"))
                 report[f"{width}-{scheme}"] = measure(page)
                 page.close()
